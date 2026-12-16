@@ -1,0 +1,137 @@
+
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block title %}Edit Teacher | CollegeHub{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcrumb">
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <span>/</span>
+    <a href="{% url 'teacher_list' %}">Teachers</a>
+    <span>/</span>
+    <strong>Edit Teacher</strong>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <!-- Form Heading -->
+    <div class="form-heading">
+        <div class="form-heading-icon">♟</div>
+        <div>
+            <h2>Teacher Information</h2>
+            <p>Update the details below.</p>
+        </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="form-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Form Errors -->
+        {% if form.non_field_errors %}
+            <div class="form-message error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-grid">
+
+            <!-- Department -->
+            <div class="form-group">
+                <label for="{{ form.department.id_for_label }}">
+                    Department <span>*</span>
+                </label>
+                {{ form.department }}
+                {{ form.department.errors }}
+            </div>
+
+            <!-- First Name -->
+            <div class="form-group">
+                <label for="{{ form.first_name.id_for_label }}">
+                    First Name <span>*</span>
+                </label>
+                {{ form.first_name }}
+                {{ form.first_name.errors }}
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+                <label for="{{ form.last_name.id_for_label }}">
+                    Last Name <span>*</span>
+                </label>
+                {{ form.last_name }}
+                {{ form.last_name.errors }}
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">
+                    Email Address <span>*</span>
+                </label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+                <label for="{{ form.phone.id_for_label }}">
+                    Phone Number <span>*</span>
+                </label>
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </div>
+
+            <!-- Qualification -->
+            <div class="form-group">
+                <label for="{{ form.qualification.id_for_label }}">
+                    Qualification <span>*</span>
+                </label>
+                {{ form.qualification }}
+                {{ form.qualification.errors }}
+            </div>
+
+            <!-- Joining Date -->
+            <div class="form-group">
+                <label for="{{ form.joining_date.id_for_label }}">
+                    Joining Date <span>*</span>
+                </label>
+                {{ form.joining_date }}
+                {{ form.joining_date.errors }}
+            </div>
+
+        </div>
+
+        <div class="form-divider"></div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+
+            <a href="{% url 'teacher_list' %}" class="cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="submit-btn">
+                Update Teacher
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

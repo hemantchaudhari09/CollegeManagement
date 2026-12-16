@@ -1,0 +1,129 @@
+
+{% extends 'layout/base.html' %}
+
+{% block title %}Student Details | CollegeHub{% endblock %}
+
+{% block content %}
+
+<div class="student-details-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h2>Student Details</h2>
+            <p>View and manage complete student information.</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="{% url 'edit_student' student.pk %}" class="btn-primary">
+                Edit Student
+            </a>
+
+            <a href="{% url 'student_list' %}" class="btn-secondary">
+                Back to Students
+            </a>
+        </div>
+    </div>
+
+    <!-- Student Summary -->
+    <div class="student-summary">
+
+        <div class="student-avatar">
+            {{ student.first_name|first|upper }}{{ student.last_name|first|upper }}
+        </div>
+
+        <div class="student-summary-info">
+            <h3>{{ student.first_name }} {{ student.last_name }}</h3>
+            <p>{{ student.department.department_name }}</p>
+            <span class="student-id">Student ID: #{{ student.pk }}</span>
+        </div>
+
+    </div>
+
+    <!-- Student Information -->
+    <div class="student-profile">
+
+        <!-- Personal Information -->
+        <div class="detail-card">
+            <h3>Personal Information</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <label>First Name</label>
+                    <p>{{ student.first_name }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Last Name</label>
+                    <p>{{ student.last_name }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Gender</label>
+                    <p>
+                        <span class="gender-badge">{{ student.gender }}</span>
+                    </p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Date of Birth</label>
+                    <p>{{ student.date_of_birth|date:"d M Y" }}</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Academic Information -->
+        <div class="detail-card">
+            <h3>Academic Information</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <label>Student ID</label>
+                    <p>#{{ student.pk }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Department</label>
+                    <p>{{ student.department.department_name }}</p>
+                </div>
+
+                <div class="detail-item full-width">
+                    <label>Admission Date</label>
+                    <p>{{ student.admission_date|date:"d M Y" }}</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="detail-card contact-card">
+            <h3>Contact Information</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <label>Email Address</label>
+                    <p>{{ student.email }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Phone Number</label>
+                    <p>{{ student.phone }}</p>
+                </div>
+
+                <div class="detail-item full-width">
+                    <label>Residential Address</label>
+                    <p>{{ student.address }}</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
