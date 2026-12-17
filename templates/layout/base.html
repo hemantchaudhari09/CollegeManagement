@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CollegeHub{% endblock %}</title>
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/form.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/list_table.css' %}">
+    <link rel="stylesheet" href="{% static 'css/course_details.css' %}">
+
+    <!-- Page-specific CSS -->
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        {% include 'includes/sidebar.html' %}
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            {% include 'includes/header.html' %}
+
+            <!-- Breadcrumb -->
+            {% block breadcrumb %}
+            {% endblock %}
+
+            <!-- Page Content -->
+            {% block content %}
+            {% endblock %}
+
+            <!-- Footer -->
+            {% include 'includes/footer.html' %}
+
+        </main>
+
+    </div>
+
+    <script src="{% static 'js/message_timer.js' %}"></script>
+    <script src="{% static 'js/search.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

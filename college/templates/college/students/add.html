@@ -1,0 +1,153 @@
+
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block title %}Add Student | CollegeHub{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcrumb">
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <span>/</span>
+    <a href="{% url 'student_list' %}">Students</a>
+    <span>/</span>
+    <strong>Add Student</strong>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <div class="form-heading">
+        <div class="form-heading-icon">♟</div>
+        <div>
+            <h2>Student Information</h2>
+            <p>Enter the details below to register a new student.</p>
+        </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="form-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Form Errors -->
+        {% if form.non_field_errors %}
+            <div class="form-message error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-grid">
+
+            <!-- Department -->
+            <div class="form-group">
+                <label for="{{ form.department.id_for_label }}">
+                    Department <span>*</span>
+                </label>
+                {{ form.department }}
+                {{ form.department.errors }}
+            </div>
+
+            <!-- First Name -->
+            <div class="form-group">
+                <label for="{{ form.first_name.id_for_label }}">
+                    First Name <span>*</span>
+                </label>
+                {{ form.first_name }}
+                {{ form.first_name.errors }}
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+                <label for="{{ form.last_name.id_for_label }}">
+                    Last Name <span>*</span>
+                </label>
+                {{ form.last_name }}
+                {{ form.last_name.errors }}
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">
+                    Email Address <span>*</span>
+                </label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+                <label for="{{ form.phone.id_for_label }}">
+                    Phone Number <span>*</span>
+                </label>
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group">
+                <label for="{{ form.gender.id_for_label }}">
+                    Gender <span>*</span>
+                </label>
+                {{ form.gender }}
+                {{ form.gender.errors }}
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-group">
+                <label for="{{ form.date_of_birth.id_for_label }}">
+                    Date of Birth <span>*</span>
+                </label>
+                {{ form.date_of_birth }}
+                {{ form.date_of_birth.errors }}
+            </div>
+
+            <!-- Admission Date -->
+            <div class="form-group">
+                <label for="{{ form.admission_date.id_for_label }}">
+                    Admission Date <span>*</span>
+                </label>
+                {{ form.admission_date }}
+                {{ form.admission_date.errors }}
+            </div>
+
+            <!-- Address -->
+            <div class="form-group full-width">
+                <label for="{{ form.address.id_for_label }}">
+                    Address <span>*</span>
+                </label>
+                {{ form.address }}
+                {{ form.address.errors }}
+            </div>
+
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-actions">
+
+            <a href="{% url 'student_list' %}" class="cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="submit-btn">
+                Add Student
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

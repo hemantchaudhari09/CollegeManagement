@@ -1,0 +1,121 @@
+
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block title %}Edit Course | CollegeHub{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcrumb">
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <span>/</span>
+    <a href="{% url 'course_list' %}">Courses</a>
+    <span>/</span>
+    <strong>Edit Course</strong>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <div class="form-heading">
+        <div class="form-heading-icon">♟</div>
+        <div>
+            <h2>Course Information</h2>
+            <p>Update the course details below.</p>
+        </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="form-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Form Errors -->
+        {% if form.non_field_errors %}
+            <div class="form-message error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-grid">
+
+            <!-- Department -->
+            <div class="form-group">
+                <label for="{{ form.department.id_for_label }}">
+                    Department <span>*</span>
+                </label>
+                {{ form.department }}
+                {{ form.department.errors }}
+            </div>
+
+            <!-- Course Name -->
+            <div class="form-group">
+                <label for="{{ form.course_name.id_for_label }}">
+                    Course Name <span>*</span>
+                </label>
+                {{ form.course_name }}
+                {{ form.course_name.errors }}
+            </div>
+
+            <!-- Course Code -->
+            <div class="form-group">
+                <label for="{{ form.course_code.id_for_label }}">
+                    Course Code <span>*</span>
+                </label>
+                {{ form.course_code }}
+                {{ form.course_code.errors }}
+            </div>
+
+            <!-- Duration Years -->
+            <div class="form-group">
+                <label for="{{ form.duration_years.id_for_label }}">
+                    Duration Years <span>*</span>
+                </label>
+                {{ form.duration_years }}
+                {{ form.duration_years.errors }}
+            </div>
+
+            <!-- Fees -->
+            <div class="form-group">
+                <label for="{{ form.fees.id_for_label }}">
+                    Course Fees <span>*</span>
+                </label>
+                {{ form.fees }}
+                {{ form.fees.errors }}
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label for="{{ form.description.id_for_label }}">
+                    Description <span>*</span>
+                </label>
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-actions">
+            <a href="{% url 'course_list' %}" class="cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="submit-btn">
+                Update Course
+            </button>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

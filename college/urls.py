@@ -1,0 +1,30 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [ 
+    path('department/', views.department_list, name = 'department_list'),
+    path('department/add/', views.add_department, name = 'add_department'),
+    path('department/edit/<int:id>', views.edit_department, name = 'edit_department'),
+    path('department/delete/<int:id>', views.delete_department, name = 'delete_department'),
+    
+    path('teacher/', views.teacher_list, name = 'teacher_list'),
+    path('teacher/add/', views.add_teacher, name = 'add_teacher'),
+    path('teacher/edit/<int:id>', views.edit_teacher, name = 'edit_teacher'),
+    path('teacher/delete/<int:id>', views.delete_teacher, name = 'delete_teacher'),
+    
+    path('student/',views.StudentListView.as_view(), name='student_list' ),
+    path('student/add/', views.StudentCreateView.as_view(), name='add_student'),
+    path('student/<int:pk>/', views.StudentDetailView.as_view(), name='detail_student'),
+    path('student/edit/<int:pk>/', views.StudentUpdateView.as_view(), name='edit_student'),
+    path('student/delete/<int:pk>/', views.StudentDeleteView.as_view(), name='delete_student'),
+    
+    path('course/',views.CourseListView.as_view(), name='course_list'),
+    path('course/add/',views.CourseCreateView.as_view(), name='add_course'),
+    path('course/<int:pk>/',views.CourseDetailView.as_view(), name='detail_course'),
+    path('course/edit/<int:pk>/',views.CourseUpdateView.as_view(), name='edit_course'),
+    path('course/delete/<int:pk>/',views.CourseDeleteView.as_view(), name='delete_course'),
+    path('api/course/',views.CourseListAPIView.as_view(), name='api_course_list'),
+    path('api/course/<int:pk>/',views.CourseDetailAPIView.as_view(), name='course_detail'),
+
+]
+

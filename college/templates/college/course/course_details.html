@@ -1,0 +1,139 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block title %}Course Details | CollegeHub{% endblock %}
+{% block breadcrumb %}
+<div class="breadcrumb">
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <span>/</span>
+    <a href="{% url 'course_list' %}">Courses</a>
+    <span>/</span>
+    <strong>Course Details</strong>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="course-details-section">
+    <!-- Course Header -->
+    <div class="course-profile-header">
+
+        <div class="course-profile-left">
+            <div class="course-profile-icon">
+                📚
+            </div>
+
+            <div class="course-profile-title">
+                <span class="course-label">COURSE INFORMATION</span>
+                <h2>{{ courses.course_name }}</h2>
+                <p>{{ courses.course_code }} · {{ courses.department.department_name }}</p>
+            </div>
+        </div>
+
+        <div class="course-profile-actions">
+            <a href="{% url 'course_list' %}" class="back-course-btn">
+                ← Back to Courses
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Course Overview -->
+    <div class="course-overview-grid">
+
+        <div class="course-overview-card">
+            <div class="overview-icon blue-icon">📖</div>
+            <div>
+                <span>Course Duration</span>
+                <h3>
+                    {{ courses.duration_years }}
+                    {% if courses.duration_years == 1 %}Year{% else %}Years{% endif %}
+                </h3>
+            </div>
+        </div>
+
+        <div class="course-overview-card">
+            <div class="overview-icon green-icon">₹</div>
+            <div>
+                <span>Course Fees</span>
+                <h3>₹{{ courses.fees }}</h3>
+            </div>
+        </div>
+
+        <div class="course-overview-card">
+            <div class="overview-icon purple-icon">🏛️</div>
+            <div>
+                <span>Department</span>
+                <h3>{{ courses.department.department_code }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Course Information -->
+    <div class="course-information-card">
+
+        <div class="course-section-heading">
+            <div>
+                <h3>Course Information</h3>
+                <p>General details and academic information about this course.</p>
+            </div>
+        </div>
+
+        <div class="course-information-grid">
+
+            <div class="course-info-item">
+                <span>Course Name</span>
+                <h4>{{ courses.course_name }}</h4>
+            </div>
+
+            <div class="course-info-item">
+                <span>Course Code</span>
+                <h4>{{ courses.course_code }}</h4>
+            </div>
+
+            <div class="course-info-item">
+                <span>Department Name</span>
+                <h4>{{ courses.department.department_name }}</h4>
+            </div>
+
+            <div class="course-info-item">
+                <span>Department Code</span>
+                <h4>{{ courses.department.department_code }}</h4>
+            </div>
+
+            <div class="course-info-item">
+                <span>Duration</span>
+                <h4>
+                    {{ courses.duration_years }}
+                    {% if courses.duration_years == 1 %}Year{% else %}Years{% endif %}
+                </h4>
+            </div>
+
+            <div class="course-info-item">
+                <span>Course Fees</span>
+                <h4>₹{{ courses.fees }}</h4>
+            </div>
+
+        </div>
+
+        <!-- Description -->
+        <div class="course-description-section">
+
+            <h3>Course Description</h3>
+
+            <div class="course-description-content">
+                {% if courses.description %}
+                    {{ courses.description|linebreaksbr }}
+                {% else %}
+                    <span class="no-description">
+                        No course description available.
+                    </span>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
