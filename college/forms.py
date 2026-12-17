@@ -1,5 +1,5 @@
 from django import forms
-from .models import Department, Teacher, Student, Course
+from .models import Department, Teacher, Student, Course, Subject
 
 
 class DepartmentForm(forms.ModelForm):
@@ -198,3 +198,36 @@ class CourseForm(forms.ModelForm):
                 'rows': 4,
             }),
         }
+
+class SubjectForm(forms.ModelForm):
+    class Meta:
+        model = Subject
+        fields = [
+            'course',
+            'teacher',
+            'subject_name',
+            'subject_code',
+            'credits'
+        ]
+        widgets = {
+            'course': forms.Select(attrs={
+                'class': 'form-control',
+            }),
+            'teacher': forms.Select(attrs={
+                'class': 'form-control',
+            }),
+            'subject_name': forms.TextInput(attrs={
+                'class':'form-control',
+                'placeholder':'Enter Nubject Name',
+            }),
+            'subject_code':forms.TextInput(attrs={
+                'class':'form-control',
+                'placeholder': 'Enter Subject Code',
+            }),
+            'credits':forms.NumberInput(attrs={
+                'class':'form-control',
+                'placeholder':'Enter Credits',
+            })
+        }
+        
+    
