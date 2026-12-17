@@ -1,10 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from .forms import DepartmentForm, TeacherForm, StudentForm, CourseForm
-from .models import Department, Teacher, Student, Course
+from .forms import DepartmentForm, TeacherForm, StudentForm, CourseForm, SubjectForm
+from .models import Department, Teacher, Student, Course, Subject
 from django.db.models import Q
 from django.urls import reverse_lazy
-from django.views.generic import (ListView, CreateView,DetailView,UpdateView, DeleteView)
+from django.views.generic import (ListView, CreateView, DetailView, UpdateView, DeleteView)
 from rest_framework.pagination import PageNumberPagination
 from django.core.paginator import Paginator
 
@@ -103,7 +103,7 @@ def teacher_list(request):
     
     paginator = Paginator(teachers, 10)
     page_obj = paginator.get_page(request.GET.get('page'))
-        
+    
     context = {
         'teachers': page_obj.object_list,
         'search_query': search_query,
@@ -285,4 +285,44 @@ class CourseDetailAPIView(APIView):
         return Response({"message": "Course deleted successfully!"},status=status.HTTP_200_OK)
             
         
+class SubjectCreateView(CreateView):
+    model = Subject
+    form_class = SubjectForm
+    template_name = 'college/subjects/add.html'
+    success_url = reverse_lazy('subject_list')
+
+class SubjectListView(ListView):
+    model = Student
+    template_name = 'college/subjects/subject_list.html'
+    context_object_name = 'subjects'
+    paginate_by = 10
+    
+    def get_queryset(self):
+            queryset = Subject.objects.all().order_by('-id')
+            search_query = self.request.GET.get('search', '').strip()
+            if search_query:
+                queryset = queryset.filter(
+                    Q(subject_name__icontains=search_query) |
+                    Q(subject_code__icontains=search_query)  
+                )
+            return queryset
+        
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['search_query'] = self.request.GET.get('search', '').strip()
+        return context
+
+
+class SubjectUpdateView(UpdateView):
+    model = Subject
+    form_class = SubjectForm
+    template_name = 'college/subjects/edit.html'
+    success_url = reverse_lazy('subject_list')
+    paginate_by = 10
+    
+class SubjectDeleteView(DeleteView):
+    model = Subject
+    template_name = 'college/cousubjects/delete.html'
+    context_object_name = 'subjects'
+    success_url = reverse_lazy('course_list')
         

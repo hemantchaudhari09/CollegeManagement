@@ -1,0 +1,109 @@
+
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block title %}Add Subject | CollegeHub{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcrumb">
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <span>/</span>
+    <a href="{% url 'subject_list' %}">Subjects</a>
+    <span>/</span>
+    <strong>Add Subject</strong>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <div class="form-heading">
+        <div class="form-heading-icon">♟</div>
+        <div>
+            <h2>Subject Information</h2>
+            <p>Enter the details below to register a new Subject.</p>
+        </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="form-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Form Errors -->
+        {% if form.non_field_errors %}
+            <div class="form-message error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+
+        <div class="form-grid">
+            <!-- Course -->
+            <div class="form-group">
+                <label for="{{ form.department.id_for_label }}">
+                    Course <span>*</span>
+                </label>
+                {{ form.course }}
+                {{ form.course.errors }}
+            </div>
+
+            <!-- Teacher Name -->
+            <div class="form-group">
+                <label for="{{ form.teacher.id_for_label }}">
+                    Teacher Name <span>*</span>
+                </label>
+                {{ form.teacher }}
+                {{ form.teacher.errors }}
+            </div>
+
+            <!-- Subject Name -->
+            <div class="form-group">
+                <label for="{{ form.subject_name.id_for_label }}">
+                    Subject Name <span>*</span>
+                </label>
+                {{ form.subject_name }}
+                {{ form.subject_name.errors }}
+            </div>
+
+            <!-- Subject Code -->
+            <div class="form-group">
+                <label for="{{ form.subject_code.id_for_label }}">
+                    Subject Code <span>*</span>
+                </label>
+                {{ form.subject_code }}
+                {{ form.subject_code.errors }}
+            </div>
+
+            <!-- Credits -->
+            <div class="form-group">
+                <label for="{{ form.credits.id_for_label }}">
+                    Credits <span>*</span>
+                </label>
+                {{ form.credits }}
+                {{ form.credits.errors }}
+            </div>
+        </div>
+        <div class="form-divider"></div>
+        <div class="form-actions">
+            <a href="{% url 'subject_list' %}" class="cancel-btn">
+                Cancel
+            </a>
+            <button type="submit" class="submit-btn">
+                Add Subject
+            </button>
+        </div>
+    </form>
+</section>
+
+{% endblock %}
