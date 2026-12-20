@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from .forms import DepartmentForm, TeacherForm, StudentForm, CourseForm, SubjectForm
+from .forms import DepartmentForm, TeacherForm, StudentForm, CourseForm, SubjectForm, EnrollmentForm
 from .models import Department, Teacher, Student, Course, Subject, Enrollment
 from django.db.models import Q
 from django.urls import reverse_lazy
@@ -330,7 +330,7 @@ class EnrollmentListAPIView(APIView):
     def get(self, request):
         enrollment = Enrollment.objects.all()
         serializer = EnrollmentSerializer(enrollment, many=True)
-        return Response(serializer.data, status = status.HTTP_201_CREATED)
+        return Response(serializer.data, status = status.HTTP_200_OK)
     
     def post(self, request):
         serializer = EnrollmentSerializer(data = request.data)
@@ -344,7 +344,7 @@ class EnrollmentDetailsAPIView(APIView):
     def get(self,request,pk):
         enrollment = get_object_or_404(Enrollment, pk = pk)
         serializer = EnrollmentSerializer(enrollment)
-        return Response(serializer.data, status = status.HTTP_201_CREATED)
+        return Response(serializer.data, status = status.HTTP_200_OK)
     
     def put(self,request,pk):
         enrollment = get_object_or_404(Enrollment, pk = pk)
@@ -362,11 +362,29 @@ class EnrollmentDetailsAPIView(APIView):
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status = status.HTTP_201_CREATED)
-        return Response(serializer.data, status = status.HTTP_400_BAD_REQUEST)
+        return Response(serializer.errors , status = status.HTTP_400_BAD_REQUEST)
 
     def delete(self,request,pk):
         enrollment = get_object_or_404(Enrollment, pk = pk)
         enrollment.delete()
         return Response(status = status.HTTP_204_NO_CONTENT)
         
+class EnrollmentListView(ListView):
+    model = Enrollment
+    template_name = 'college/enrollment/enrollment_list.html'
+    context_object_name = 'enrollments'
+    paginate_by = 10
     
+     
+class EnrollmentCreateView(CreateView):
+    model = Enrollment
+    form_class = EnrollmentForm
+    template_name = 'college/enrollment/add.html'
+    success_url = reverse_lazy('enrollment_list')
+    
+class EnrollmentUpdateView(UpdateView):
+    model = Enrollment
+    form_class = EnrollmentForm
+    template_name = 'college/enrollment/edit.html'
+    success_url = reverse_lazy('enrollment_list')
+    paginate_by = 10
