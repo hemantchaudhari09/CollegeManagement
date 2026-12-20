@@ -25,10 +25,10 @@
         <a href="{% url 'course_list' %}" class="nav-link {% if request.path == '/course/' %}active{% endif %}">
             Courses
         </a>
-        <a href="#" class="nav-link">
+        <a href="{% url 'subject_list' %}" class="nav-link {% if request.path == '/subject/' %}active{% endif %}">
             Subjects
         </a>
-        <a href="#" class="nav-link">
+        <a href="{% url 'enrollment_list' %}" class="nav-link {% if request.path == '/enrollment/' %}active{% endif %}">
             Enrollments
         </a>
         <a href="#" class="nav-link">

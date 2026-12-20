@@ -16,6 +16,31 @@ class CourseSerializer(serializers.ModelSerializer):
         ] 
         
 class EnrollmentSerializer(serializers.ModelSerializer):
+
+    student_name = serializers.CharField(
+        source='student.first_name',
+        read_only=True
+    )
+
+    student_last_name = serializers.CharField(
+        source='student.last_name',
+        read_only=True
+    )
+
+    course_name = serializers.CharField(
+        source='course.course_name',
+        read_only=True
+    )
+
     class Meta:
         model = Enrollment
-        fields = '__all__'
+        fields = [
+            'id',
+            'student',
+            'student_name',
+            'student_last_name',
+            'course',
+            'course_name',
+            'enrollment_date',
+            'academic_year'
+        ]

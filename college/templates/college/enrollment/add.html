@@ -1,0 +1,107 @@
+
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block title %}Add Enrollment | CollegeHub{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcrumb">
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <span>/</span>
+    <a href="{% url 'enrollment_list' %}">Enrollments</a>
+    <span>/</span>
+    <strong>Add Enrollment</strong>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <div class="form-heading">
+        <div class="form-heading-icon">🎓</div>
+        <div>
+            <h2>Enrollment Information</h2>
+            <p>Enter the details below to enroll a student in a course.</p>
+        </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="form-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Form Errors -->
+        {% if form.non_field_errors %}
+            <div class="form-message error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-grid">
+
+            <!-- Student -->
+            <div class="form-group">
+                <label for="{{ form.student.id_for_label }}">
+                    Student <span>*</span>
+                </label>
+                {{ form.student }}
+                {{ form.student.errors }}
+            </div>
+
+            <!-- Course -->
+            <div class="form-group">
+                <label for="{{ form.course.id_for_label }}">
+                    Course <span>*</span>
+                </label>
+                {{ form.course }}
+                {{ form.course.errors }}
+            </div>
+
+            <!-- Enrollment Date -->
+            <div class="form-group">
+                <label for="{{ form.enrollment_date.id_for_label }}">
+                    Enrollment Date <span>*</span>
+                </label>
+                {{ form.enrollment_date }}
+                {{ form.enrollment_date.errors }}
+            </div>
+            <!-- Academic Year -->
+            <div class="form-group">
+                <label for="{{ form.academic_year.id_for_label }}">
+                    Academic Year <span>*</span>
+                </label>
+                {{ form.academic_year }}
+                {{ form.academic_year.errors }}
+            </div>
+
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-actions">
+
+            <a href="{% url 'enrollment_list' %}" class="cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="submit-btn">
+                Add Enrollment
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}
