@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .forms import DepartmentForm, TeacherForm, StudentForm, CourseForm, SubjectForm
-from .models import Department, Teacher, Student, Course, Subject
+from .models import Department, Teacher, Student, Course, Subject, Enrollment
 from django.db.models import Q
 from django.urls import reverse_lazy
 from django.views.generic import (ListView, CreateView, DetailView, UpdateView, DeleteView)
@@ -13,7 +13,7 @@ from django.core.paginator import Paginator
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from .serializers import CourseSerializer
+from .serializers import CourseSerializer, EnrollmentSerializer
 
 #----------------- DEPARTMENT CRUD ----------------- 
 def add_department(request):
@@ -241,7 +241,7 @@ class CourseDeleteView(DeleteView):
     success_url = reverse_lazy('course_list')
     
 class CourseListAPIView(APIView):
-    def get(self):
+    def get(self, request):
         courses = Course.objects.all()
         serializer = CourseSerializer(courses, many=True)
         return Response(serializer.data, status = status.HTTP_200_OK)
@@ -325,4 +325,48 @@ class SubjectDeleteView(DeleteView):
     template_name = 'college/cousubjects/delete.html'
     context_object_name = 'subjects'
     success_url = reverse_lazy('course_list')
+
+class EnrollmentListAPIView(APIView):
+    def get(self, request):
+        enrollment = Enrollment.objects.all()
+        serializer = EnrollmentSerializer(enrollment, many=True)
+        return Response(serializer.data, status = status.HTTP_201_CREATED)
+    
+    def post(self, request):
+        serializer = EnrollmentSerializer(data = request.data)
         
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status = status.HTTP_201_CREATED)
+        return Response(serializer.errors, status = status.HTTP_400_BAD_REQUEST)
+    
+class EnrollmentDetailsAPIView(APIView):
+    def get(self,request,pk):
+        enrollment = get_object_or_404(Enrollment, pk = pk)
+        serializer = EnrollmentSerializer(enrollment)
+        return Response(serializer.data, status = status.HTTP_201_CREATED)
+    
+    def put(self,request,pk):
+        enrollment = get_object_or_404(Enrollment, pk = pk)
+        serializer = EnrollmentSerializer(enrollment, data = request.data)
+        
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status = status.HTTP_201_CREATED)
+        return Response(serializer.errors, status = status.HTTP_400_BAD_REQUEST)
+            
+    def patch(self,request,pk):
+        enrollment = get_object_or_404(Enrollment, pk = pk)
+        serializer = EnrollmentSerializer(enrollment, data=request.data, partial = True)
+        
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status = status.HTTP_201_CREATED)
+        return Response(serializer.data, status = status.HTTP_400_BAD_REQUEST)
+
+    def delete(self,request,pk):
+        enrollment = get_object_or_404(Enrollment, pk = pk)
+        enrollment.delete()
+        return Response(status = status.HTTP_204_NO_CONTENT)
+        
+    
