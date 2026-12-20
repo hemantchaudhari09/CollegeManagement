@@ -40,7 +40,15 @@ INSTALLED_APPS = [
     
     'college',
     'rest_framework',
+    'rest_framework.authtoken',
+    
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -82,7 +90,7 @@ DATABASES = {
         'USER' : 'postgres',
         'PASSWORD' : 'hemant@2309',
         'HOST' : 'localhost',
-        'POSR' : '5432',
+        'PORT' : '5432',
     }
 }
 
