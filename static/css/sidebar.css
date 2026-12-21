@@ -52,12 +52,17 @@
 }
 
 .nav-link {
-    display: block;
+    display: inline-flex;
     padding: 12px 14px;
     border-radius: 8px;
     color: #64748b;
     text-decoration: none;
     font-size: 13px;
+}
+.nav-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
 }
 
 .nav-link:hover,
@@ -84,6 +89,3 @@
         padding: 20px 15px;
     }
 }
-
-
-s

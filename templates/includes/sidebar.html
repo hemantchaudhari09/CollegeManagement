@@ -10,27 +10,14 @@
     </div>
     <div class="menu-label">MAIN MENU</div>
     <nav class="navigation">
-        <a href="{% url 'dashboard' %}" class="nav-link {% if request.path == '/dashboard/' %}active{% endif %}">
-            Dashboard
+        {% for menu in sidebar_menus %}
+        <a href="{% url menu.url_name %}" class="nav-link {% if menu.is_current %}active{% endif %}">
+            {% if menu.icon %}
+                <i data-lucide="{{ menu.icon }}"></i>
+            {% endif %}
+            {{ menu.title }}
         </a>
-        <a href="{% url 'department_list' %}" class="nav-link {% if request.path == '/department/' %}active{% endif %}">
-            Departments
-        </a>
-        <a href="{% url 'teacher_list' %}" class="nav-link {% if request.path == '/teacher/' %}active{% endif %}">
-            Teachers
-        </a>
-        <a href="{% url 'student_list' %}" class="nav-link {% if request.path == '/student/' %}active{% endif %}">
-            Students
-        </a>
-        <a href="{% url 'course_list' %}" class="nav-link {% if request.path == '/course/' %}active{% endif %}">
-            Courses
-        </a>
-        <a href="{% url 'subject_list' %}" class="nav-link {% if request.path == '/subject/' %}active{% endif %}">
-            Subjects
-        </a>
-        <a href="{% url 'enrollment_list' %}" class="nav-link {% if request.path == '/enrollment/' %}active{% endif %}">
-            Enrollments
-        </a>
+        {% endfor %}
         <a href="#" class="nav-link">
             Attendance
         </a>

@@ -19,7 +19,7 @@
 
         <div class="course-profile-left">
             <div class="course-profile-icon">
-                📚
+                <i data-lucide="book-open"></i>
             </div>
 
             <div class="course-profile-title">
@@ -41,7 +41,7 @@
     <div class="course-overview-grid">
 
         <div class="course-overview-card">
-            <div class="overview-icon blue-icon">📖</div>
+            <div class="overview-icon blue-icon"><i data-lucide="clock"></i></div>
             <div>
                 <span>Course Duration</span>
                 <h3>
@@ -52,7 +52,7 @@
         </div>
 
         <div class="course-overview-card">
-            <div class="overview-icon green-icon">₹</div>
+            <div class="overview-icon green-icon"><i data-lucide="indian-rupee"></i></div>
             <div>
                 <span>Course Fees</span>
                 <h3>₹{{ courses.fees }}</h3>
@@ -60,7 +60,7 @@
         </div>
 
         <div class="course-overview-card">
-            <div class="overview-icon purple-icon">🏛️</div>
+            <div class="overview-icon purple-icon"><i data-lucide="building-2"></i></div>
             <div>
                 <span>Department</span>
                 <h3>{{ courses.department.department_code }}</h3>
@@ -71,16 +71,13 @@
 
     <!-- Course Information -->
     <div class="course-information-card">
-
         <div class="course-section-heading">
             <div>
                 <h3>Course Information</h3>
                 <p>General details and academic information about this course.</p>
             </div>
         </div>
-
         <div class="course-information-grid">
-
             <div class="course-info-item">
                 <span>Course Name</span>
                 <h4>{{ courses.course_name }}</h4>

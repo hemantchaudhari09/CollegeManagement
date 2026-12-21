@@ -3,23 +3,20 @@
 {% load static %}
 
 {% block title %}Enrollment | CollegeHub{% endblock %}
-
 {% block content %}
 
 <section class="department-section">
-
     <!-- Section Heading -->
     <div class="department-heading">
         <div>
-            <div class="heading-icon">🎓</div>
+            <div class="heading-icon"><i data-lucide="clipboard-list"></i></div>
             <div>
                 <h2>Enrollment Information</h2>
                 <p>Manage student course enrollments and academic details.</p>
             </div>
         </div>
-
         <a href="{% url 'add_enrollment' %}" class="add-btn">
-            Add Enrollment
+            <i data-lucide="plus-circle"></i> Add Enrollment
         </a>
     </div>
 
@@ -30,31 +27,21 @@
     <div class="department-toolbar">
         <div class="search-form">
             <div class="search-box">
-                <span>⌕</span>
-
-                <input
-                    type="search"
-                    id="search"
-                    placeholder="Search student, course, academic year..."
-                >
-
-                <button type="button" id="clearSearch"
-                    class="search-box-btn clear-search"
-                    style="display:none;">
+                <i data-lucide="search"></i>
+                <input type="search" id="search" placeholder="Search student, course, academic year...">
+                <button type="button" id="clearSearch" class="clear-search" style="display:none;">
                     Clear
                 </button>
             </div>
-
             <span class="record-count">
                 Total Records: <strong id="enrollmentCount">0</strong>
             </span>
         </div>
-    </div>
+    </div> 
 
     <!-- Enrollment Table -->
     <div class="department-table-wrapper">
         <table class="department-table">
-
             <thead>
                 <tr>
                     <th>Sr. No</th>
@@ -65,7 +52,6 @@
                     <th>Actions</th>
                 </tr>
             </thead>
-
             <tbody id="enrollmentTableBody">
                 <tr>
                     <td colspan="6">
@@ -76,10 +62,8 @@
                     </td>
                 </tr>
             </tbody>
-
         </table>
     </div>
-
 </section>
 
 
@@ -165,7 +149,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <tr>
                     <td colspan="6">
                         <div class="empty-state">
-                            <div class="empty-icon">🎓</div>
+                            <div class="empty-icon"><i data-lucide="clipboard-list"></i></div>
                             <h3>No Enrollments Found</h3>
                             <p>No enrollment records match your search.</p>
                         </div>
@@ -203,12 +187,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     <td>
                         <div class="action-buttons">
-                            <a href="/enrollment/edit/${enrollment.id}/" class="edit-btn">Edit</a>
+
+                            <a href="/enrollment/edit/${enrollment.id}/"
+                            class="edit-btn">
+                                <i data-lucide="pencil"></i>
+                            </a>
+
                             <button
                                 type="button"
                                 class="delete-btn"
                                 onclick="deleteEnrollment(${Number(enrollment.id)})">
-                                Delete
+                                <i data-lucide="trash-2"></i>
                             </button>
 
                         </div>
@@ -217,7 +206,10 @@ document.addEventListener("DOMContentLoaded", function () {
             `;
 
         }).join("");
-    }
+
+        // Initialize Lucide icons after dynamically inserting rows
+        lucide.createIcons();
+    }    
 
     // Search enrollment
     searchInput.addEventListener("input", function () {

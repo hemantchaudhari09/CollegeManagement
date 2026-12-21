@@ -87,16 +87,23 @@
 /* Add Button */
 
 .add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     background: #2563eb;
     color: #ffffff;
     padding: 12px 17px;
     border-radius: 8px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
     transition: 0.2s;
 }
 
+.add-btn i{
+    height: 18px;
+    width: 18px;
+}
 .add-btn:hover,
 .empty-add-btn:hover {
     background: #1d4ed8;
@@ -147,6 +154,17 @@
     color: #94a3b8;
 }
 
+/* Search Icon */
+.search-box > svg,
+.search-box > i,
+.search-box svg.lucide {
+    width: 18px;
+    height: 18px;
+    color: #94a3b8;
+    stroke: #64748b;
+    flex-shrink: 0;
+}
+
 .search-box input {
     width: 100%;
     border: none;
@@ -176,8 +194,9 @@
     align-items: center;
     justify-content: center;
     padding: 9px 18px;
-    border: none !important;
+    border: none;
     border-radius: 6px;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
@@ -185,25 +204,24 @@
     text-decoration: none;
     transition: background-color 0.2s ease;
 }
-
 /* Search Button */
-.search-box .search-btn {
-    background-color: #2563eb !important;
+
+.search-box button.search-btn {
+    background: #2563eb !important;
     color: #ffffff !important;
 }
-
-.search-box .search-btn:hover {
-    background-color: #1d4ed8 !important;
+.search-box button.search-btn:hover {
+    background: #1d4ed8 !important;
 }
+
 
 /* Clear Button */
 .search-box .clear-search {
-    background-color: #f1f5f9;
+    background: #f1f5f9;
     color: #475569;
 }
-
 .search-box .clear-search:hover {
-    background-color: #e2e8f0;
+    background: #e2e8f0;
     color: #1e293b;
 }
 
@@ -306,6 +324,13 @@
     border-radius: 6px;
     font-size: 10px;
     font-weight: 600;
+}
+
+.edit-btn svg,
+.delete-btn svg, 
+.search svg {
+    height: 16px;
+    width: 16px;
 }
 
 .edit-btn {
