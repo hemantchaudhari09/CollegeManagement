@@ -1,5 +1,20 @@
 from django.db import models
 
+# ---------------------- Dynamic Templates Model ----------------------
+class SidebarMenu(models.Model):
+    title = models.CharField(max_length=100)
+    url_name = models.CharField(max_length=100)
+    icon = models.CharField(max_length=50, blank=True, null=True)
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    active_urls = models.TextField( blank=True, help_text="Enter related URL names separated by commas.")
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return self.title
+
+# ---------------------- Feature Model ----------------------
 class Department(models.Model):
     department_name = models.CharField(max_length=100)
     department_code = models.CharField(max_length=20, unique=True)
