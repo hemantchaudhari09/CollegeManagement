@@ -8,84 +8,66 @@
 
 <div class="dashboard">
     <main class="main-content">
-
         <!-- Welcome Section -->
         <section class="welcome-card">
             <div>
-                <span class="welcome-tag">COLLEGE OVERVIEW</span>
-                <h2>Welcome to CollegeHub 👋</h2>
+                <span class="welcome-tag">{{ dashboard_content.welcome_tag|default:"COLLEGE OVERVIEW" }}</span>
+                <h2>{{ dashboard_content.welcome_title|default:"Welcome to CollegeHub 👋" }}</h2>
                 <p>
-                    Manage your departments, teachers, students
-                    and academic activities from one place.
+                    {{ dashboard_content.welcome_description|default:"Manage your departments, teachers, students and academic activities from one place." }}
                 </p>
             </div>
 
             <a href="{% url 'add_student' %}" class="primary-btn">
-                + Add Student
+                {{ dashboard_content.welcome_button|default:"Add Student" }}
             </a>
         </section>
-
-
         <!-- Statistics Section -->
         <section class="section">
-
             <div class="section-heading">
                 <div>
-                    <h2>Overview</h2>
-                    <p>Summary of your college records</p>
+                    <h2>
+                        {{ dashboard_content.overview_title|default:"Overview" }}
+                    </h2>
+                    <p>
+                        {{ dashboard_content.overview_description|default:"Summary of your college records" }}
+                    </p>
                 </div>
             </div>
-
             <div class="stats-grid">
-
-                <!-- Dynamic: Students -->
-                <div class="stat-card">
-                    <div class="stat-icon blue"><i data-lucide="graduation-cap"></i></div>
-                    <p>Total Students</p>
-                    <h3>{{ total_students|default:"0" }}</h3>
-                    <span class="stat-note">Registered students</span>
-                </div>
-
-                <!-- Dynamic: Teachers -->
-                <div class="stat-card">
-                    <div class="stat-icon purple"><i data-lucide="users"></i></div>
-                    <p>Total Teachers</p>
-                    <h3>{{ total_teachers|default:"0" }}</h3>
-                    <span class="stat-note">Registered teachers</span>
-                </div>
-
-                <!-- Dynamic: Departments -->
-                <div class="stat-card">
-                    <div class="stat-icon green"><i data-lucide="building-2"></i></div>
-                    <p>Departments</p>
-                    <h3>{{ total_departments|default:"0" }}</h3>
-                    <span class="stat-note">Academic departments</span>
-                </div>
-
-                <!-- Static: Courses -->
-                <div class="stat-card">
-                    <div class="stat-icon orange"><i data-lucide="book-open"></i></div>
-                    <p>Total Courses</p>
-                    <h3>24</h3>
-                    <span class="stat-note">Sample course count</span>
-                </div>
-
+                {% for stat in dashboard_stats %}
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i data-lucide="{{ stat.icon }}"></i>
+                        </div>
+                        <p>{{ stat.title }}</p>
+                        <h3>
+                            {% if stat.stat_key == 'total_students' %}
+                                {{ total_students }}
+                            {% elif stat.stat_key == 'total_teachers' %}
+                                {{ total_teachers }}
+                            {% elif stat.stat_key == 'total_departments' %}
+                                {{ total_departments }}
+                            {% elif stat.stat_key == 'total_courses' %}
+                                {{ total_courses }}
+                            {% endif %}
+                        </h3>
+                        <span class="stat-note">
+                            {{ stat.description }}
+                        </span>
+                    </div>
+                {% endfor %}
             </div>
         </section>
-
-
         <!-- Academic Overview -->
         <section class="section">
-
             <div class="section-heading">
                 <div>
                     <h2>Academic Overview</h2>
                     <p>College performance at a glance</p>
                 </div>
             </div>
-
             <div class="stats-grid">
-
                 <!-- Static: Attendance -->
                 <div class="stat-card">
                     <div class="stat-icon green">✓</div>
@@ -124,75 +106,41 @@
 
         <!-- Quick Access -->
         <section class="section">
-
             <div class="section-heading">
                 <div>
-                    <h2>Quick Access</h2>
-                    <p>Manage your college information</p>
+                    <h2>{{ dashboard_content.quick_access_title|default:"Quick Access" }}</h2>
+                    <p>{{ dashboard_content.quick_access_description|default:"Manage your college information" }}</p>
                 </div>
             </div>
-
             <div class="quick-grid">
-
-                <a href="{% url 'department_list' %}" class="quick-card">
-                    <span class="quick-icon blue">▤</span>
-                    <h3>Departments</h3>
-                    <p>Manage departments</p>
+                {% for link in quick_links %}
+                <a href="{% url link.url_name %}" class="quick-card">
+                    <span class="quick-icon blue">
+                        {% if link.icon %}
+                            <i data-lucide="{{ link.icon }}"></i>
+                        {% endif %}
+                    </span>
+                    <h3>{{ link.title }}</h3>
+                    <p>{{ link.description }}</p>
                 </a>
-
-                <a href="{% url 'teacher_list' %}" class="quick-card">
-                    <span class="quick-icon purple">♙</span>
-                    <h3>Teachers</h3>
-                    <p>Manage teachers</p>
-                </a>
-
-                <a href="{% url 'student_list' %}" class="quick-card">
-                    <span class="quick-icon orange">♧</span>
-                    <h3>Students</h3>
-                    <p>Manage students</p>
-                </a>
-
-                <!-- Static: Future module -->
-                <a href="#" class="quick-card">
-                    <span class="quick-icon green">▣</span>
-                    <h3>Courses</h3>
-                    <p>Manage academic courses</p>
-                </a>
-
-                <!-- Static: Future module -->
-                <a href="#" class="quick-card">
-                    <span class="quick-icon blue">✓</span>
-                    <h3>Attendance</h3>
-                    <p>Track student attendance</p>
-                </a>
-
-                <!-- Static: Future module -->
-                <a href="#" class="quick-card">
-                    <span class="quick-icon purple">₹</span>
-                    <h3>Fees</h3>
-                    <p>Manage student fees</p>
-                </a>
-
+                {% empty %}
+                    <p>No quick links available.</p>
+                {% endfor %}
             </div>
         </section>
 
-
         <!-- Recent Students -->
         <section class="section">
-
             <div class="section-heading">
                 <div>
                     <h2>Recent Students</h2>
                     <p>Recently admitted students</p>
                 </div>
-
                 <a href="{% url 'student_list' %}" class="view-all">
                     View All →
                 </a>
             </div>
-
             <div class="table-container">
-
                 <table>
                     <thead>
                         <tr>
@@ -244,60 +192,59 @@
 
             </div>
         </section>
-
-
-        <!-- Recent Activities (Static for now) -->
+        <!-- Recent Activities -->
         <section class="section">
-
             <div class="section-heading">
                 <div>
-                    <h2>Recent Activities</h2>
-                    <p>Latest college updates</p>
+                    <h2>
+                        {{ dashboard_content.recent_activities_title|default:"Recent Activities" }}
+                    </h2>
+                    <p>
+                        {{ dashboard_content.recent_activities_description|default:"Latest college updates" }}
+                    </p>
                 </div>
-
-                <a href="#" class="view-all">View All →</a>
             </div>
-
             <div class="table-container">
-
                 <table>
                     <thead>
                         <tr>
-                            <th>Activity</th>
-                            <th>Description</th>
-                            <th>Date</th>
-                            <th>Status</th>
+                            <th>{{ dashboard_content.activity_table_type|default:"Activity" }}</th>
+                            <th>{{ dashboard_content.activity_table_description|default:"Description" }}</th>
+                            <th>{{ dashboard_content.activity_table_date|default:"Date" }}</th>
+                            <th>{{ dashboard_content.activity_table_status|default:"Status" }}</th>
                         </tr>
                     </thead>
-
                     <tbody>
-                        <tr>
-                            <td>New Student</td>
-                            <td>Student registration completed</td>
-                            <td>12 Dec 2026</td>
-                            <td><span class="status-badge active">Completed</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>Department</td>
-                            <td>Department information updated</td>
-                            <td>10 Dec 2026</td>
-                            <td><span class="status-badge active">Completed</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>Teacher</td>
-                            <td>New teacher record added</td>
-                            <td>08 Dec 2026</td>
-                            <td><span class="status-badge pending">Pending</span></td>
-                        </tr>
+                        {% for activity in recent_activities %}
+                            <tr>
+                                <td>{{ activity.activity_type }}</td>
+                                <td>{{ activity.description }}</td>
+                                <td>{{ activity.created_at|date:"d M Y, h:i A" }}</td>
+                                <td>
+                                    <span class="status-badge
+                                        {% if activity.status == 'Completed' %}
+                                            active
+                                        {% elif activity.status == 'Pending' %}
+                                            pending
+                                        {% else %}
+                                            inactive
+                                        {% endif %}
+                                    ">
+                                        {{ activity.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 25px;">
+                                    {{ dashboard_content.activity_empty_message|default:"No recent activities available." }}
+                                </td>
+                            </tr>
+                        {% endfor %}
                     </tbody>
                 </table>
-
             </div>
         </section>
-
     </main>
 </div>
-
 {% endblock %}

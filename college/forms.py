@@ -1,5 +1,5 @@
 from django import forms
-from .models import Department, Teacher, Student, Course, Subject, Enrollment
+from .models import *
 
 
 class DepartmentForm(forms.ModelForm):
@@ -256,4 +256,32 @@ class EnrollmentForm(forms.ModelForm):
             }),          
         }
        
-       
+
+
+class AttendanceForm(forms.ModelForm):
+    class Meta:
+        model = Attendance
+        fields = [
+            'student',
+            'subject',
+            'attendance_date',
+            'status',
+        ]
+
+        widgets = {
+            'student': forms.Select(
+                attrs={'class': 'form-control'}
+            ),
+            'subject': forms.Select(
+                attrs={'class': 'form-control'}
+            ),
+            'attendance_date': forms.DateInput(
+                attrs={
+                    'class': 'form-control',
+                    'type': 'date',
+                }
+            ),
+            'status': forms.Select(
+                attrs={'class': 'form-control'}
+            ),
+        }

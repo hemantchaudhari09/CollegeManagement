@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from .forms import DepartmentForm, TeacherForm, StudentForm, CourseForm, SubjectForm, EnrollmentForm
-from .models import Department, Teacher, Student, Course, Subject, Enrollment
+from .forms import *
+from .models import *
 from django.db.models import Q
 from django.urls import reverse_lazy
 from django.views.generic import (ListView, CreateView, DetailView, UpdateView, DeleteView)
@@ -284,7 +284,7 @@ class CourseDetailAPIView(APIView):
         course.delete()
         return Response({"message": "Course deleted successfully!"},status=status.HTTP_200_OK)
             
-        
+#----------------- SUBJECT CRUD ----------------- 
 class SubjectCreateView(CreateView):
     model = Subject
     form_class = SubjectForm
@@ -326,6 +326,7 @@ class SubjectDeleteView(DeleteView):
     context_object_name = 'subjects'
     success_url = reverse_lazy('course_list')
 
+#----------------- ENROLLMENT CRUD ----------------- 
 class EnrollmentListAPIView(APIView):
     def get(self, request):
         enrollment = Enrollment.objects.all()
@@ -385,6 +386,88 @@ class EnrollmentCreateView(CreateView):
 class EnrollmentUpdateView(UpdateView):
     model = Enrollment
     form_class = EnrollmentForm
-    template_name = 'college/enrollment/edit.html'
     success_url = reverse_lazy('enrollment_list')
     paginate_by = 10
+
+#----------------- ATTENDANCE CRUD ----------------- 
+class AttendanceListView(ListView):
+    model = Attendance
+    template_name = 'college/attendance/attendance_list.html'
+    context_object_name = 'attendances'
+    paginate_by = 10
+
+    def get_queryset(self):
+        queryset = Attendance.objects.select_related(
+            'student',
+            'subject'
+        ).order_by('-attendance_date', '-id')
+
+        search_query = self.request.GET.get('search', '').strip()
+
+        if search_query:
+            queryset = queryset.filter(
+                Q(student__first_name__icontains=search_query) |
+                Q(student__last_name__icontains=search_query) |
+                Q(subject__subject_name__icontains=search_query) |
+                Q(status__icontains=search_query)
+            )
+
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['search_query'] = self.request.GET.get('search', '').strip()
+        return context
+
+class AttendanceCreateView(CreateView):
+    model = Attendance
+    form_class = AttendanceForm
+    template_name = 'college/attendance/add.html'
+    success_url = reverse_lazy('attendance_list')
+
+    def form_valid(self, form):
+        messages.success(
+            self.request,
+            "Attendance recorded successfully."
+        )
+        return super().form_valid(form)
+
+    def form_invalid(self, form):
+        messages.error(
+            self.request,
+            "Unable to record attendance. Please check the form."
+        )
+        return super().form_invalid(form)
+
+
+class AttendanceUpdateView(UpdateView):
+    model = Attendance
+    form_class = AttendanceForm
+    template_name = 'college/attendance/edit.html'
+    success_url = reverse_lazy('attendance_list')
+
+    def form_valid(self, form):
+        messages.success(
+            self.request,
+            "Attendance updated successfully."
+        )
+        return super().form_valid(form)
+
+    def form_invalid(self, form):
+        messages.error(
+            self.request,
+            "Unable to update attendance. Please check the form."
+        )
+        return super().form_invalid(form)
+
+
+class AttendanceDeleteView(DeleteView):
+    model = Attendance
+    success_url = reverse_lazy('attendance_list')
+
+    def form_valid(self, form):
+        messages.success(
+            self.request,
+            "Attendance deleted successfully."
+        )
+        return super().form_valid(form)

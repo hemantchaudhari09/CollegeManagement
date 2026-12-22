@@ -73,6 +73,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'college.context_processors.dynamic_sidebar',
+                'college.context_processors.dynamic_dashboard',
             ],
         },
     },

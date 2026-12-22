@@ -1,0 +1,138 @@
+```django
+{% extends 'layout/base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}
+        {{ dashboard_content.attendance_edit_title|default:"Edit Attendance" }} | CollegeHub
+    {% else %}
+        {{ dashboard_content.attendance_form_title|default:"Add Attendance" }} | CollegeHub
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <!-- Form Heading -->
+    <div class="form-heading">
+
+        <div class="form-heading-icon">
+            {% if current_menu and current_menu.icon %}
+                <i data-lucide="{{ current_menu.icon }}"></i>
+            {% endif %}
+        </div>
+
+        <div>
+            <h2>
+                {% if form.instance.pk %}
+                    {{ dashboard_content.attendance_edit_title|default:"Edit Attendance" }}
+                {% else %}
+                    {{ dashboard_content.attendance_form_title|default:"Mark Attendance" }}
+                {% endif %}
+            </h2>
+
+            <p>
+                {% if form.instance.pk %}
+                    {{ dashboard_content.attendance_edit_description|default:"Update the student attendance record." }}
+                {% else %}
+                    {{ dashboard_content.attendance_form_description|default:"Record individual student attendance." }}
+                {% endif %}
+            </p>
+        </div>
+
+    </div>
+
+    <div class="form-divider"></div>
+
+    <!-- Attendance Form -->
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="form-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        <!-- Form Errors -->
+        {% if form.non_field_errors %}
+            <div class="form-message error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+        <div class="form-grid">
+            <!-- Student -->
+            <div class="form-group">
+                <label for="{{ form.student.id_for_label }}">
+                    {{ dashboard_content.attendance_student_label|default:"Select Student" }}
+                    <span>*</span>
+                </label>
+                {{ form.student }}
+                {{ form.student.errors }}
+            </div>
+
+            <!-- Subject -->
+            <div class="form-group">
+                <label for="{{ form.subject.id_for_label }}">
+                    {{ dashboard_content.attendance_subject_label|default:"Select Subject" }}
+                    <span>*</span>
+                </label>
+
+                {{ form.subject }}
+                {{ form.subject.errors }}
+            </div>
+
+            <!-- Attendance Date -->
+            <div class="form-group">
+                <label for="{{ form.attendance_date.id_for_label }}">
+                    {{ dashboard_content.attendance_date_label|default:"Attendance Date" }}
+                    <span>*</span>
+                </label>
+
+                {{ form.attendance_date }}
+                {{ form.attendance_date.errors }}
+            </div>
+
+            <!-- Status -->
+            <div class="form-group">
+                <label for="{{ form.status.id_for_label }}">
+                    {{ dashboard_content.attendance_status_label|default:"Attendance Status" }}
+                    <span>*</span>
+                </label>
+
+                {{ form.status }}
+                {{ form.status.errors }}
+            </div>
+
+        </div>
+
+        <div class="form-divider"></div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+
+            <a href="{% url 'attendance_list' %}" class="cancel-btn">
+                {{ dashboard_content.attendance_cancel_button|default:"Cancel" }}
+            </a>
+
+            <button type="submit" class="submit-btn">
+
+                {% if form.instance.pk %}
+                    {{ dashboard_content.attendance_update_button|default:"Update Attendance" }}
+                {% else %}
+                    {{ dashboard_content.attendance_save_button|default:"Save Attendance" }}
+                {% endif %}
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}
+```

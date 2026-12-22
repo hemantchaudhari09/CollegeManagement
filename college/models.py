@@ -1,12 +1,42 @@
 from django.db import models
 
 # ---------------------- Dynamic Templates Model ----------------------
+
+class DashboardSetting(models.Model):
+    section = models.CharField(max_length=100)
+    content_key = models.CharField(max_length=100, unique=True)
+    content_value = models.TextField()
+
+    class Meta:
+        verbose_name = "Dashboard Setting"
+        verbose_name_plural = "Dashboard Settings"
+
+    def __str__(self):
+        return self.section + " - " + self.content_key
+
+class DashboardStat(models.Model):
+    title = models.CharField(max_length=100)
+    stat_key = models.CharField(max_length=100, unique=True)
+    description = models.CharField(max_length=200)
+    icon = models.CharField(max_length=50)
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return self.title
+    
 class SidebarMenu(models.Model):
     title = models.CharField(max_length=100)
     url_name = models.CharField(max_length=100)
     icon = models.CharField(max_length=50, blank=True, null=True)
     order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
+    description = models.CharField(max_length=200,blank=True)
+    show_in_quick_access = models.BooleanField(default=False)
+    quick_access_order = models.PositiveIntegerField(default=0)
     active_urls = models.TextField( blank=True, help_text="Enter related URL names separated by commas.")
     class Meta:
         ordering = ['order']
@@ -123,3 +153,20 @@ class Attendance(models.Model):
 
     def __str__(self):
         return f"{self.student} - {self.subject} - {self.status}"
+    
+class ActivityLog(models.Model):
+    STATUS_CHOICES = [
+        ('Completed', 'Completed'),
+        ('Pending', 'Pending'),
+        ('Failed', 'Failed'),
+    ]
+    activity_type = models.CharField(max_length=100)
+    description = models.CharField(max_length=255)
+
+    status = models.CharField(max_length=20,choices=STATUS_CHOICES,default='Completed'    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.activity_type

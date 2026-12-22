@@ -35,9 +35,13 @@ urlpatterns = [
     path('enrollment/', views.EnrollmentListView.as_view(), name='enrollment_list'),
     path('enrollment/add/', views.EnrollmentCreateView.as_view(), name = 'add_enrollment'),
     path('enrollment/edit/<int:pk>/', views.EnrollmentUpdateView.as_view(), name = 'edit_enrollment'),
-
     path('api/enrollment/', views.EnrollmentListAPIView.as_view(), name='api_enrollment_list'),
-    path('api/enrollment/<int:pk>/', views.EnrollmentDetailsAPIView.as_view(), name='api_enrollment_details')
+    path('api/enrollment/<int:pk>/', views.EnrollmentDetailsAPIView.as_view(), name='api_enrollment_details'),
+    
+    path('attendance/',views.AttendanceListView.as_view(),name='attendance_list'),
+    path('attendance/add/',views.AttendanceCreateView.as_view(),name='add_attendance'),
+    path('attendance/edit/<int:pk>/',views.AttendanceUpdateView.as_view(),name='edit_attendance'),
+    path('attendance/delete/<int:pk>/',views.AttendanceDeleteView.as_view(),name='delete_attendance'),
 
 ]
 
