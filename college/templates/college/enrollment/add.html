@@ -9,6 +9,7 @@
     <a href="{% url 'dashboard' %}">Dashboard</a>
     <span>/</span>
     <a href="{% url 'enrollment_list' %}">Enrollments</a>
+    <span>/</span>
     <strong>Add Enrollment</strong>
 </div>
 {% endblock %}
@@ -18,7 +19,11 @@
 <section class="form-section">
 
     <div class="form-heading">
-        <div class="form-heading-icon">🎓</div>
+        <div class="form-heading-icon">
+            {% if current_menu and current_menu.icon %}
+                <i data-lucide="{{ current_menu.icon }}"></i>
+            {% endif %}
+        </div>
         <div>
             <h2>Enrollment Information</h2>
             <p>Enter the details below to enroll a student in a course.</p>

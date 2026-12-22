@@ -9,7 +9,11 @@
     <!-- Section Heading -->
     <div class="department-heading">
         <div>
-            <div class="heading-icon"><i data-lucide="clipboard-list"></i></div>
+            <div class="heading-icon">
+                {% if current_menu and current_menu.icon %}
+                    <i data-lucide="{{ current_menu.icon }}"></i>
+                {% endif %}
+            </div>
             <div>
                 <h2>Enrollment Information</h2>
                 <p>Manage student course enrollments and academic details.</p>

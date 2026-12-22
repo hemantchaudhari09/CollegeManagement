@@ -9,7 +9,11 @@
     <!-- Section Heading -->
     <div class="department-heading">
         <div>
-            <div class="heading-icon"><i data-lucide="book-marked"></i></div>
+            <div class="heading-icon">
+                {% if current_menu and current_menu.icon %}
+                    <i data-lucide="{{ current_menu.icon }}"></i>
+                {% endif %}
+            </div>
             <div>
                 <h2>Subject Information</h2>
                 <p>Manage your college students and their academic details.</p>
@@ -99,7 +103,11 @@
                 <tr>
                     <td colspan="8">
                         <div class="empty-state">
-                            <div class="empty-icon"><i data-lucide="book-marked"></i></div>
+                            <div class="empty-icon">
+                                {% if current_menu and current_menu.icon %}
+                                    <i data-lucide="{{ current_menu.icon }}"></i>
+                                {% endif %}
+                            </div>
                             <h3>No Subjects Found</h3>
                             <p>You haven't added any Subjects yet.</p>
                         </div>

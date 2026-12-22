@@ -107,7 +107,11 @@
                 <tr>
                     <td colspan="8">
                         <div class="empty-state">
-                            <div class="empty-icon"><i data-lucide="users"></i></div>
+                            <div class="empty-icon">
+                                {% if current_menu and current_menu.icon %}
+                                    <i data-lucide="{{ current_menu.icon }}"></i>
+                                {% endif %}
+                            </div>
                             <h3>No Teachers Found</h3>
                             <p>
                                 You haven't added any teachers yet.

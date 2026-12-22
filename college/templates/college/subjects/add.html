@@ -19,7 +19,11 @@
 <section class="form-section">
 
     <div class="form-heading">
-        <div class="form-heading-icon"><i data-lucide="book-marked"></i></div>
+        <div class="form-heading-icon">
+            {% if current_menu and current_menu.icon %}
+                <i data-lucide="{{ current_menu.icon }}"></i>
+            {% endif %}
+        </div>
         <div>
             <h2>Subject Information</h2>
             <p>Enter the details below to register a new Subject.</p>

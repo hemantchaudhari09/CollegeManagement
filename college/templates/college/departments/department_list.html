@@ -7,7 +7,11 @@
     <!-- Section Heading -->
     <div class="department-heading">
         <div>
-            <div class="heading-icon"><i data-lucide="building-2"></i></div>
+            <div class="heading-icon">
+                {% if current_menu and current_menu.icon %}
+                    <i data-lucide="{{ current_menu.icon }}"></i>
+                {% endif %}
+            </div>
             <div>
                 <h2>Department Information</h2>
                 <p>Manage your college academic departments.</p>
@@ -94,7 +98,11 @@
                 <tr>
                     <td colspan="5">
                         <div class="empty-state">
-                            <div class="empty-icon"><i data-lucide="building-2"></i></div>
+                            <div class="empty-icon">
+                                {% if current_menu and current_menu.icon %}
+                                    <i data-lucide="{{ current_menu.icon }}"></i>
+                                {% endif %}
+                            </div>
                             <h3>No Departments Found</h3>
                             <p>You haven't created any departments yet.</p>
                         </div>
