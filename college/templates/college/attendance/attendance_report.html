@@ -1,0 +1,100 @@
+
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block title %}
+    {{ attendance_content.report_browser_title }}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/attendance_report.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="attendance-report-page">
+
+    <!-- Page Heading -->
+    <div class="attendance-report-heading">
+        <div>
+            <h2>
+                <i data-lucide="chart-column"></i>
+                {{ attendance_content.report_heading }}
+            </h2>
+
+            <p>{{ attendance_content.report_description }}</p>
+        </div>
+    </div>
+
+    <!-- Attendance Summary Cards -->
+    <div class="attendance-summary-grid">
+
+        <!-- Total Records -->
+        <div class="attendance-summary-card">
+            <div class="attendance-card-info">
+                <p>{{ attendance_content.report_total_records_label }}</p>
+                <h3>{{ attendance_summary.total_records }}</h3>
+            </div>
+
+            <div class="attendance-card-icon">
+                <i data-lucide="clipboard-list"></i>
+            </div>
+        </div>
+
+        <!-- Present -->
+        <div class="attendance-summary-card">
+            <div class="attendance-card-info">
+                <p>{{ attendance_content.report_present_label }}</p>
+                <h3>{{ attendance_summary.present_count }}</h3>
+            </div>
+
+            <div class="attendance-card-icon present">
+                <i data-lucide="circle-check"></i>
+            </div>
+        </div>
+
+        <!-- Absent -->
+        <div class="attendance-summary-card">
+            <div class="attendance-card-info">
+                <p>{{ attendance_content.report_absent_label }}</p>
+                <h3>{{ attendance_summary.absent_count }}</h3>
+            </div>
+
+            <div class="attendance-card-icon absent">
+                <i data-lucide="circle-x"></i>
+            </div>
+        </div>
+
+        <!-- Late -->
+        <div class="attendance-summary-card">
+            <div class="attendance-card-info">
+                <p>{{ attendance_content.report_late_label }}</p>
+                <h3>{{ attendance_summary.late_count }}</h3>
+            </div>
+
+            <div class="attendance-card-icon late">
+                <i data-lucide="clock"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Overall Attendance Percentage -->
+    <div class="attendance-percentage-card">
+
+        <div class="attendance-percentage-header">
+            <div>
+                <h3>{{ attendance_content.report_percentage_heading }}</h3>
+                <p>{{ attendance_content.report_percentage_description }}</p>
+            </div>
+
+            <div class="attendance-percentage-value">
+                {{ attendance_percentage }}%
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

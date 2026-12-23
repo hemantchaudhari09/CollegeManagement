@@ -1,7 +1,6 @@
-
 {% extends 'layout/base.html' %}
 
-{% block title %}Student Details | CollegeHub{% endblock %}
+{% block title %}{{ student_content.detail_browser_title }}{% endblock %}
 
 {% block content %}
 
@@ -10,13 +9,13 @@
     <!-- Page Header -->
     <div class="page-header">
         <div>
-            <h2>Student Details</h2>
-            <p>View and manage complete student information.</p>
+            <h2>{{ student_content.detail_page_heading }}</h2>
+            <p>{{ student_content.detail_page_description }}</p>
         </div>
 
         <div class="header-actions">
             <a href="{% url 'student_list' %}" class="btn-secondary">
-                Back to Students
+                {{ student_content.detail_back_button }}
             </a>
         </div>
     </div>
@@ -31,7 +30,9 @@
         <div class="student-summary-info">
             <h3>{{ student.first_name }} {{ student.last_name }}</h3>
             <p>{{ student.department.department_name }}</p>
-            <span class="student-id">Student ID: #{{ student.pk }}</span>
+            <span class="student-id">
+                {{ student_content.detail_id_prefix }} #{{ student.pk }}
+            </span>
         </div>
 
     </div>
@@ -41,29 +42,29 @@
 
         <!-- Personal Information -->
         <div class="detail-card">
-            <h3>Personal Information</h3>
+            <h3>{{ student_content.detail_personal_section }}</h3>
 
             <div class="detail-grid">
 
                 <div class="detail-item">
-                    <label>First Name</label>
+                    <label>{{ student_content.field_first_name }}</label>
                     <p>{{ student.first_name }}</p>
                 </div>
 
                 <div class="detail-item">
-                    <label>Last Name</label>
+                    <label>{{ student_content.field_last_name }}</label>
                     <p>{{ student.last_name }}</p>
                 </div>
 
                 <div class="detail-item">
-                    <label>Gender</label>
+                    <label>{{ student_content.field_gender }}</label>
                     <p>
                         <span class="gender-badge">{{ student.gender }}</span>
                     </p>
                 </div>
 
                 <div class="detail-item">
-                    <label>Date of Birth</label>
+                    <label>{{ student_content.field_date_of_birth }}</label>
                     <p>{{ student.date_of_birth|date:"d M Y" }}</p>
                 </div>
 
@@ -72,22 +73,22 @@
 
         <!-- Academic Information -->
         <div class="detail-card">
-            <h3>Academic Information</h3>
+            <h3>{{ student_content.detail_academic_section }}</h3>
 
             <div class="detail-grid">
 
                 <div class="detail-item">
-                    <label>Student ID</label>
+                    <label>{{ student_content.detail_student_id }}</label>
                     <p>#{{ student.pk }}</p>
                 </div>
 
                 <div class="detail-item">
-                    <label>Department</label>
+                    <label>{{ student_content.detail_department }}</label>
                     <p>{{ student.department.department_name }}</p>
                 </div>
 
                 <div class="detail-item full-width">
-                    <label>Admission Date</label>
+                    <label>{{ student_content.field_admission_date }}</label>
                     <p>{{ student.admission_date|date:"d M Y" }}</p>
                 </div>
 
@@ -96,22 +97,22 @@
 
         <!-- Contact Information -->
         <div class="detail-card contact-card">
-            <h3>Contact Information</h3>
+            <h3>{{ student_content.detail_contact_section }}</h3>
 
             <div class="detail-grid">
 
                 <div class="detail-item">
-                    <label>Email Address</label>
+                    <label>{{ student_content.detail_email }}</label>
                     <p>{{ student.email }}</p>
                 </div>
 
                 <div class="detail-item">
-                    <label>Phone Number</label>
+                    <label>{{ student_content.detail_phone }}</label>
                     <p>{{ student.phone }}</p>
                 </div>
 
                 <div class="detail-item full-width">
-                    <label>Residential Address</label>
+                    <label>{{ student_content.detail_address }}</label>
                     <p>{{ student.address }}</p>
                 </div>
 

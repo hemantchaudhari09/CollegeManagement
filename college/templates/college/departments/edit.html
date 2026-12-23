@@ -1,30 +1,41 @@
+
 {% extends 'layout/base.html' %}
 {% load static %}
 
-{% block title %}Edit Department | CollegeHub{% endblock %}
+{% block title %}
+    {{ department_content.edit_browser_title }}
+{% endblock %}
 
 {% block breadcrumb %}
 <div class="breadcrumb">
-    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'dashboard' %}">
+        {{ department_content.add_breadcrumb_dashboard }}
+    </a>
     <span>/</span>
-    <a href="{% url 'department_list' %}">Departments</a>
+    <a href="{% url 'department_list' %}">
+        {{ department_content.add_breadcrumb_module }}
+    </a>
     <span>/</span>
-    <strong>Edit Department</strong>
+    <strong>
+        {{ department_content.edit_breadcrumb_current }}
+    </strong>
 </div>
 {% endblock %}
 
 {% block content %}
 
 <section class="form-section">
+
     <div class="form-heading">
         <div class="form-heading-icon">
             {% if current_menu and current_menu.icon %}
                 <i data-lucide="{{ current_menu.icon }}"></i>
             {% endif %}
         </div>
+
         <div>
-            <h2>Department Information</h2>
-            <p>Update the department details below.</p>
+            <h2>{{ department_content.edit_form_heading }}</h2>
+            <p>{{ department_content.edit_form_description }}</p>
         </div>
     </div>
 
@@ -45,8 +56,10 @@
 
             <div class="form-group">
                 <label for="department_name">
-                    Department Name <span>*</span>
+                    {{ department_content.field_department_name }}
+                    <span>*</span>
                 </label>
+
                 <input
                     type="text"
                     id="department_name"
@@ -59,8 +72,10 @@
 
             <div class="form-group">
                 <label for="department_code">
-                    Department Code <span>*</span>
+                    {{ department_content.field_department_code }}
+                    <span>*</span>
                 </label>
+
                 <input
                     type="text"
                     id="department_code"
@@ -72,7 +87,10 @@
             </div>
 
             <div class="form-group full-width">
-                <label for="description">Description</label>
+                <label for="description">
+                    {{ department_content.field_description }}
+                </label>
+
                 <textarea
                     id="description"
                     name="description"
@@ -86,16 +104,19 @@
         <div class="form-divider"></div>
 
         <div class="form-actions">
+
             <a href="{% url 'department_list' %}" class="cancel-btn">
-                Cancel
+                {{ department_content.form_cancel_button }}
             </a>
 
             <button type="submit" class="submit-btn">
-                Update Department
+                {{ department_content.edit_submit_button }}
             </button>
+
         </div>
+
     </form>
+
 </section>
 
 {% endblock %}
-```

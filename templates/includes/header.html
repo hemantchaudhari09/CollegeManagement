@@ -1,31 +1,48 @@
+
 <!-- Header -->
 <header class="topbar">
+
     <!-- Page Information -->
     <div class="topbar-info">
-        <span class="page-label">OVERVIEW</span>
-        <h1>{% block header_title %}Dashboard{% endblock %}</h1>
-        <p>{% block header_subtitle %}Welcome back! Here's what's happening today.{% endblock %}</p>
+        <span class="page-label">
+            {{ header_content.page_label }}
+        </span>
+
+        <h1>
+            {% block header_title %}{{ header_content.default_title }}{% endblock %}
+        </h1>
+
+        <p>
+            {% block header_subtitle %}{{ header_content.default_subtitle }}{% endblock %}
+        </p>
     </div>
+
     <!-- Right Section -->
     <div class="topbar-right">
+
         <!-- Date -->
         <div class="header-date">
-            <div class="date-icon">▦</div>
+            <div class="date-icon"><i data-lucide="calendar"></i></div>
+
             <div class="date-info">
-                <span>Today</span>
+                <span>{{ header_content.date_label }}</span>
                 <strong>{% now "F d, Y" %}</strong>
             </div>
         </div>
+
         <!-- User Profile -->
         <div class="header-profile">
             <div class="header-avatar">
                 {{ request.user.username|first|upper }}
             </div>
+
             <div class="header-user-info">
                 <h4>{{ request.user.username|title }}</h4>
-                <span>Administrator</span>
+                <span>{{ header_content.user_role_label }}</span>
             </div>
+
             <span class="profile-arrow">⌄</span>
         </div>
+
     </div>
 </header>

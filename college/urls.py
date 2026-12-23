@@ -42,6 +42,6 @@ urlpatterns = [
     path('attendance/add/',views.AttendanceCreateView.as_view(),name='add_attendance'),
     path('attendance/edit/<int:pk>/',views.AttendanceUpdateView.as_view(),name='edit_attendance'),
     path('attendance/delete/<int:pk>/',views.AttendanceDeleteView.as_view(),name='delete_attendance'),
-
+    path('attendance/reports/',views.AttendanceReportView.as_view(),name='attendance_report'),
 ]
 

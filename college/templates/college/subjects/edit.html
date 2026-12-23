@@ -1,15 +1,22 @@
+
 {% extends 'layout/base.html' %}
 {% load static %}
 
-{% block title %}Edit Subject | CollegeHub{% endblock %}
+{% block title %}{{ subject_content.edit_browser_title }}{% endblock %}
 
 {% block breadcrumb %}
 <div class="breadcrumb">
-    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'dashboard' %}">
+        {{ subject_content.add_breadcrumb_dashboard }}
+    </a>
     <span>/</span>
-    <a href="{% url 'subject_list' %}">Subjects</a>
+
+    <a href="{% url 'subject_list' %}">
+        {{ subject_content.add_breadcrumb_module }}
+    </a>
     <span>/</span>
-    <strong>Edit Subject</strong>
+
+    <strong>{{ subject_content.edit_breadcrumb_current }}</strong>
 </div>
 {% endblock %}
 
@@ -23,9 +30,10 @@
                 <i data-lucide="{{ current_menu.icon }}"></i>
             {% endif %}
         </div>
+
         <div>
-            <h2>Edit Subject Information</h2>
-            <p>Update the subject details using the form below.</p>
+            <h2>{{ subject_content.edit_form_heading }}</h2>
+            <p>{{ subject_content.edit_form_description }}</p>
         </div>
     </div>
 
@@ -55,7 +63,7 @@
             <!-- Course -->
             <div class="form-group">
                 <label for="{{ form.course.id_for_label }}">
-                    Course <span>*</span>
+                    {{ subject_content.field_course }} <span>*</span>
                 </label>
                 {{ form.course }}
                 {{ form.course.errors }}
@@ -64,7 +72,7 @@
             <!-- Teacher Name -->
             <div class="form-group">
                 <label for="{{ form.teacher.id_for_label }}">
-                    Teacher Name <span>*</span>
+                    {{ subject_content.field_teacher }} <span>*</span>
                 </label>
                 {{ form.teacher }}
                 {{ form.teacher.errors }}
@@ -73,7 +81,7 @@
             <!-- Subject Name -->
             <div class="form-group">
                 <label for="{{ form.subject_name.id_for_label }}">
-                    Subject Name <span>*</span>
+                    {{ subject_content.field_subject_name }} <span>*</span>
                 </label>
                 {{ form.subject_name }}
                 {{ form.subject_name.errors }}
@@ -82,7 +90,7 @@
             <!-- Subject Code -->
             <div class="form-group">
                 <label for="{{ form.subject_code.id_for_label }}">
-                    Subject Code <span>*</span>
+                    {{ subject_content.field_subject_code }} <span>*</span>
                 </label>
                 {{ form.subject_code }}
                 {{ form.subject_code.errors }}
@@ -91,7 +99,7 @@
             <!-- Credits -->
             <div class="form-group">
                 <label for="{{ form.credits.id_for_label }}">
-                    Credits <span>*</span>
+                    {{ subject_content.field_credits }} <span>*</span>
                 </label>
                 {{ form.credits }}
                 {{ form.credits.errors }}
@@ -103,15 +111,15 @@
 
         <div class="form-actions">
             <a href="{% url 'subject_list' %}" class="cancel-btn">
-                Cancel
+                {{ subject_content.form_cancel_button }}
             </a>
 
             <button type="submit" class="submit-btn">
-                Update Subject
+                {{ subject_content.edit_submit_button }}
             </button>
         </div>
+
     </form>
 </section>
 
 {% endblock %}
-```

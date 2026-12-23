@@ -1,12 +1,39 @@
-```django
+
 {% extends 'layout/base.html' %}
+{% load static %}
 
 {% block title %}
     {% if form.instance.pk %}
-        {{ dashboard_content.attendance_edit_title|default:"Edit Attendance" }} | CollegeHub
+        {{ attendance_content.edit_browser_title }}
     {% else %}
-        {{ dashboard_content.attendance_form_title|default:"Add Attendance" }} | CollegeHub
+        {{ attendance_content.add_browser_title }}
     {% endif %}
+{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcrumb">
+
+    <a href="{% url 'dashboard' %}">
+        {{ attendance_content.add_breadcrumb_dashboard }}
+    </a>
+
+    <span>/</span>
+
+    <a href="{% url 'attendance_list' %}">
+        {{ attendance_content.add_breadcrumb_module }}
+    </a>
+
+    <span>/</span>
+
+    <strong>
+        {% if form.instance.pk %}
+            {{ attendance_content.edit_breadcrumb_current }}
+        {% else %}
+            {{ attendance_content.add_breadcrumb_current }}
+        {% endif %}
+    </strong>
+
+</div>
 {% endblock %}
 
 {% block content %}
@@ -25,17 +52,17 @@
         <div>
             <h2>
                 {% if form.instance.pk %}
-                    {{ dashboard_content.attendance_edit_title|default:"Edit Attendance" }}
+                    {{ attendance_content.edit_form_heading }}
                 {% else %}
-                    {{ dashboard_content.attendance_form_title|default:"Mark Attendance" }}
+                    {{ attendance_content.add_form_heading }}
                 {% endif %}
             </h2>
 
             <p>
                 {% if form.instance.pk %}
-                    {{ dashboard_content.attendance_edit_description|default:"Update the student attendance record." }}
+                    {{ attendance_content.edit_form_description }}
                 {% else %}
-                    {{ dashboard_content.attendance_form_description|default:"Record individual student attendance." }}
+                    {{ attendance_content.add_form_description }}
                 {% endif %}
             </p>
         </div>
@@ -57,19 +84,22 @@
                 </div>
             {% endfor %}
         {% endif %}
+
         <!-- Form Errors -->
         {% if form.non_field_errors %}
             <div class="form-message error">
                 {{ form.non_field_errors }}
             </div>
         {% endif %}
+
         <div class="form-grid">
+
             <!-- Student -->
             <div class="form-group">
                 <label for="{{ form.student.id_for_label }}">
-                    {{ dashboard_content.attendance_student_label|default:"Select Student" }}
-                    <span>*</span>
+                    {{ attendance_content.field_student }} <span>*</span>
                 </label>
+
                 {{ form.student }}
                 {{ form.student.errors }}
             </div>
@@ -77,8 +107,7 @@
             <!-- Subject -->
             <div class="form-group">
                 <label for="{{ form.subject.id_for_label }}">
-                    {{ dashboard_content.attendance_subject_label|default:"Select Subject" }}
-                    <span>*</span>
+                    {{ attendance_content.field_subject }} <span>*</span>
                 </label>
 
                 {{ form.subject }}
@@ -88,8 +117,7 @@
             <!-- Attendance Date -->
             <div class="form-group">
                 <label for="{{ form.attendance_date.id_for_label }}">
-                    {{ dashboard_content.attendance_date_label|default:"Attendance Date" }}
-                    <span>*</span>
+                    {{ attendance_content.field_date }} <span>*</span>
                 </label>
 
                 {{ form.attendance_date }}
@@ -99,8 +127,7 @@
             <!-- Status -->
             <div class="form-group">
                 <label for="{{ form.status.id_for_label }}">
-                    {{ dashboard_content.attendance_status_label|default:"Attendance Status" }}
-                    <span>*</span>
+                    {{ attendance_content.field_status }} <span>*</span>
                 </label>
 
                 {{ form.status }}
@@ -115,15 +142,15 @@
         <div class="form-actions">
 
             <a href="{% url 'attendance_list' %}" class="cancel-btn">
-                {{ dashboard_content.attendance_cancel_button|default:"Cancel" }}
+                {{ attendance_content.form_cancel_button }}
             </a>
 
             <button type="submit" class="submit-btn">
 
                 {% if form.instance.pk %}
-                    {{ dashboard_content.attendance_update_button|default:"Update Attendance" }}
+                    {{ attendance_content.edit_submit_button }}
                 {% else %}
-                    {{ dashboard_content.attendance_save_button|default:"Save Attendance" }}
+                    {{ attendance_content.add_submit_button }}
                 {% endif %}
 
             </button>
@@ -135,4 +162,3 @@
 </section>
 
 {% endblock %}
-```

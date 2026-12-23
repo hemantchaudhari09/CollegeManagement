@@ -2,9 +2,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .forms import *
 from .models import *
-from django.db.models import Q
+from django.db.models import Q, Count
 from django.urls import reverse_lazy
-from django.views.generic import (ListView, CreateView, DetailView, UpdateView, DeleteView)
+from django.views.generic import (ListView, CreateView, DetailView, UpdateView, DeleteView, TemplateView)
 from rest_framework.pagination import PageNumberPagination
 from django.core.paginator import Paginator
 
@@ -471,3 +471,30 @@ class AttendanceDeleteView(DeleteView):
             "Attendance deleted successfully."
         )
         return super().form_valid(form)
+
+
+class AttendanceReportView(TemplateView):
+    template_name = 'college/attendance/attendance_report.html'
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        attendance_summary = Attendance.objects.aggregate(
+            total_records=Count('id'),
+            present_count=Count('id', filter=Q(status='Present')),
+            absent_count=Count('id', filter=Q(status='Absent')),
+            late_count=Count('id', filter=Q(status='Late')),
+        )
+        total_records = attendance_summary['total_records']
+        present_count = attendance_summary['present_count']
+
+        attendance_percentage = (
+            (present_count / total_records) * 100
+            if total_records > 0 else 0
+        )
+
+        context['attendance_summary'] = attendance_summary
+        context['attendance_percentage'] = round(
+            attendance_percentage, 2
+        )
+
+        return context
+

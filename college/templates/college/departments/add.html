@@ -2,34 +2,48 @@
 {% extends 'layout/base.html' %}
 {% load static %}
 
-{% block title %}Add Department | CollegeHub{% endblock %}
+{% block title %}
+    {{ department_content.add_browser_title }}
+{% endblock %}
+
 {% block breadcrumb %}
 <div class="breadcrumb">
-    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'dashboard' %}">
+        {{ department_content.add_breadcrumb_dashboard }}
+    </a>
     <span>/</span>
-    <a href="{% url 'department_list' %}">Departments</a>
+    <a href="{% url 'department_list' %}">
+        {{ department_content.add_breadcrumb_module }}
+    </a>
     <span>/</span>
-    <strong>Add Department</strong>
+    <strong>
+        {{ department_content.add_breadcrumb_current }}
+    </strong>
 </div>
 {% endblock %}
 
 {% block content %}
 
 <section class="form-section">
+
     <div class="form-heading">
         <div class="form-heading-icon">
             {% if current_menu and current_menu.icon %}
                 <i data-lucide="{{ current_menu.icon }}"></i>
             {% endif %}
         </div>
+
         <div>
-            <h2>Department Information</h2>
-            <p>Enter the details below to create a department.</p>
+            <h2>{{ department_content.add_form_heading }}</h2>
+            <p>{{ department_content.add_form_description }}</p>
         </div>
     </div>
+
     <div class="form-divider"></div>
+
     <form method="POST">
         {% csrf_token %}
+
         {% if messages %}
             {% for message in messages %}
                 <div class="form-message {{ message.tags }}">
@@ -37,40 +51,70 @@
                 </div>
             {% endfor %}
         {% endif %}
+
         <div class="form-grid">
+
             <div class="form-group">
                 <label for="department_name">
-                    Department Name <span>*</span>
+                    {{ department_content.field_department_name }}
+                    <span>*</span>
                 </label>
-                <input type="text" id="department_name" name="department_name" placeholder="Enter department name" required>
+
+                <input
+                    type="text"
+                    id="department_name"
+                    name="department_name"
+                    placeholder="Enter department name"
+                    required
+                >
             </div>
 
             <div class="form-group">
                 <label for="department_code">
-                    Department Code <span>*</span>
+                    {{ department_content.field_department_code }}
+                    <span>*</span>
                 </label>
 
-                <input type="text" id="department_code" name="department_code" placeholder="e.g. CSE, IT, BCA" required>
+                <input
+                    type="text"
+                    id="department_code"
+                    name="department_code"
+                    placeholder="e.g. CSE, IT, BCA"
+                    required
+                >
             </div>
 
             <div class="form-group full-width">
-                <label for="description">Description</label>
+                <label for="description">
+                    {{ department_content.field_description }}
+                </label>
 
-                <textarea id="description" name="description" rows="4" placeholder="Write a short description about this department..."></textarea>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="4"
+                    placeholder="Write a short description about this department..."
+                ></textarea>
             </div>
 
         </div>
 
         <div class="form-divider"></div>
+
         <div class="form-actions">
+
             <a href="{% url 'department_list' %}" class="cancel-btn">
-                Cancel
+                {{ department_content.form_cancel_button }}
             </a>
+
             <button type="submit" class="submit-btn">
-                Create Department
+                {{ department_content.add_submit_button }}
             </button>
+
         </div>
+
     </form>
+
 </section>
 
 {% endblock %}

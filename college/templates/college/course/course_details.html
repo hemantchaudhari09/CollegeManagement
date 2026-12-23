@@ -1,19 +1,31 @@
+
 {% extends 'layout/base.html' %}
 {% load static %}
 
-{% block title %}Course Details | CollegeHub{% endblock %}
+{% block title %}
+    {{ course_content.detail_browser_title }}
+{% endblock %}
+
 {% block breadcrumb %}
 <div class="breadcrumb">
-    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'dashboard' %}">
+        {{ course_content.add_breadcrumb_dashboard }}
+    </a>
     <span>/</span>
-    <a href="{% url 'course_list' %}">Courses</a>
+    <a href="{% url 'course_list' %}">
+        {{ course_content.add_breadcrumb_module }}
+    </a>
     <span>/</span>
-    <strong>Course Details</strong>
+    <strong>
+        {{ course_content.detail_breadcrumb_current }}
+    </strong>
 </div>
 {% endblock %}
 
 {% block content %}
+
 <section class="course-details-section">
+
     <!-- Course Header -->
     <div class="course-profile-header">
 
@@ -23,15 +35,22 @@
             </div>
 
             <div class="course-profile-title">
-                <span class="course-label">COURSE INFORMATION</span>
+                <span class="course-label">
+                    {{ course_content.detail_header_label }}
+                </span>
+
                 <h2>{{ courses.course_name }}</h2>
-                <p>{{ courses.course_code }} · {{ courses.department.department_name }}</p>
+
+                <p>
+                    {{ courses.course_code }} ·
+                    {{ courses.department.department_name }}
+                </p>
             </div>
         </div>
 
         <div class="course-profile-actions">
             <a href="{% url 'course_list' %}" class="back-course-btn">
-                ← Back to Courses
+                ← {{ course_content.detail_back_button }}
             </a>
         </div>
 
@@ -41,28 +60,42 @@
     <div class="course-overview-grid">
 
         <div class="course-overview-card">
-            <div class="overview-icon blue-icon"><i data-lucide="clock"></i></div>
+            <div class="overview-icon blue-icon">
+                <i data-lucide="clock"></i>
+            </div>
+
             <div>
-                <span>Course Duration</span>
+                <span>{{ course_content.detail_duration_label }}</span>
+
                 <h3>
                     {{ courses.duration_years }}
-                    {% if courses.duration_years == 1 %}Year{% else %}Years{% endif %}
+                    {% if courses.duration_years == 1 %}
+                        {{ course_content.detail_year_singular }}
+                    {% else %}
+                        {{ course_content.detail_year_plural }}
+                    {% endif %}
                 </h3>
             </div>
         </div>
 
         <div class="course-overview-card">
-            <div class="overview-icon green-icon"><i data-lucide="indian-rupee"></i></div>
+            <div class="overview-icon green-icon">
+                <i data-lucide="indian-rupee"></i>
+            </div>
+
             <div>
-                <span>Course Fees</span>
+                <span>{{ course_content.detail_fees_label }}</span>
                 <h3>₹{{ courses.fees }}</h3>
             </div>
         </div>
 
         <div class="course-overview-card">
-            <div class="overview-icon purple-icon"><i data-lucide="building-2"></i></div>
+            <div class="overview-icon purple-icon">
+                <i data-lucide="building-2"></i>
+            </div>
+
             <div>
-                <span>Department</span>
+                <span>{{ course_content.detail_department_label }}</span>
                 <h3>{{ courses.department.department_code }}</h3>
             </div>
         </div>
@@ -71,43 +104,54 @@
 
     <!-- Course Information -->
     <div class="course-information-card">
+
         <div class="course-section-heading">
             <div>
-                <h3>Course Information</h3>
-                <p>General details and academic information about this course.</p>
+                <h3>{{ course_content.detail_information_heading }}</h3>
+
+                <p>
+                    {{ course_content.detail_information_description }}
+                </p>
             </div>
         </div>
+
         <div class="course-information-grid">
+
             <div class="course-info-item">
-                <span>Course Name</span>
+                <span>{{ course_content.detail_course_name_label }}</span>
                 <h4>{{ courses.course_name }}</h4>
             </div>
 
             <div class="course-info-item">
-                <span>Course Code</span>
+                <span>{{ course_content.detail_course_code_label }}</span>
                 <h4>{{ courses.course_code }}</h4>
             </div>
 
             <div class="course-info-item">
-                <span>Department Name</span>
+                <span>{{ course_content.detail_department_name_label }}</span>
                 <h4>{{ courses.department.department_name }}</h4>
             </div>
 
             <div class="course-info-item">
-                <span>Department Code</span>
+                <span>{{ course_content.detail_department_code_label }}</span>
                 <h4>{{ courses.department.department_code }}</h4>
             </div>
 
             <div class="course-info-item">
-                <span>Duration</span>
+                <span>{{ course_content.detail_duration_label }}</span>
+
                 <h4>
                     {{ courses.duration_years }}
-                    {% if courses.duration_years == 1 %}Year{% else %}Years{% endif %}
+                    {% if courses.duration_years == 1 %}
+                        {{ course_content.detail_year_singular }}
+                    {% else %}
+                        {{ course_content.detail_year_plural }}
+                    {% endif %}
                 </h4>
             </div>
 
             <div class="course-info-item">
-                <span>Course Fees</span>
+                <span>{{ course_content.detail_fees_label }}</span>
                 <h4>₹{{ courses.fees }}</h4>
             </div>
 
@@ -116,14 +160,14 @@
         <!-- Description -->
         <div class="course-description-section">
 
-            <h3>Course Description</h3>
+            <h3>{{ course_content.detail_description_heading }}</h3>
 
             <div class="course-description-content">
                 {% if courses.description %}
                     {{ courses.description|linebreaksbr }}
                 {% else %}
                     <span class="no-description">
-                        No course description available.
+                        {{ course_content.detail_empty_description }}
                     </span>
                 {% endif %}
             </div>
@@ -131,6 +175,7 @@
         </div>
 
     </div>
+
 </section>
 
 {% endblock %}

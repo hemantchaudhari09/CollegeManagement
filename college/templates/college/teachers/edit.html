@@ -2,15 +2,23 @@
 {% extends 'layout/base.html' %}
 {% load static %}
 
-{% block title %}Edit Teacher | CollegeHub{% endblock %}
+{% block title %}
+    {{ teacher_content.edit_browser_title }}
+{% endblock %}
 
 {% block breadcrumb %}
 <div class="breadcrumb">
-    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'dashboard' %}">
+        {{ teacher_content.add_breadcrumb_dashboard }}
+    </a>
     <span>/</span>
-    <a href="{% url 'teacher_list' %}">Teachers</a>
+    <a href="{% url 'teacher_list' %}">
+        {{ teacher_content.add_breadcrumb_module }}
+    </a>
     <span>/</span>
-    <strong>Edit Teacher</strong>
+    <strong>
+        {{ teacher_content.edit_breadcrumb_current }}
+    </strong>
 </div>
 {% endblock %}
 
@@ -18,16 +26,16 @@
 
 <section class="form-section">
 
-    <!-- Form Heading -->
     <div class="form-heading">
         <div class="form-heading-icon">
             {% if current_menu and current_menu.icon %}
                 <i data-lucide="{{ current_menu.icon }}"></i>
             {% endif %}
         </div>
+
         <div>
-            <h2>Teacher Information</h2>
-            <p>Update the details below.</p>
+            <h2>{{ teacher_content.edit_form_heading }}</h2>
+            <p>{{ teacher_content.edit_form_description }}</p>
         </div>
     </div>
 
@@ -36,7 +44,6 @@
     <form method="POST">
         {% csrf_token %}
 
-        <!-- Messages -->
         {% if messages %}
             {% for message in messages %}
                 <div class="form-message {{ message.tags }}">
@@ -45,7 +52,6 @@
             {% endfor %}
         {% endif %}
 
-        <!-- Form Errors -->
         {% if form.non_field_errors %}
             <div class="form-message error">
                 {{ form.non_field_errors }}
@@ -54,64 +60,57 @@
 
         <div class="form-grid">
 
-            <!-- Department -->
             <div class="form-group">
                 <label for="{{ form.department.id_for_label }}">
-                    Department <span>*</span>
+                    {{ teacher_content.field_department }} <span>*</span>
                 </label>
                 {{ form.department }}
                 {{ form.department.errors }}
             </div>
 
-            <!-- First Name -->
             <div class="form-group">
                 <label for="{{ form.first_name.id_for_label }}">
-                    First Name <span>*</span>
+                    {{ teacher_content.field_first_name }} <span>*</span>
                 </label>
                 {{ form.first_name }}
                 {{ form.first_name.errors }}
             </div>
 
-            <!-- Last Name -->
             <div class="form-group">
                 <label for="{{ form.last_name.id_for_label }}">
-                    Last Name <span>*</span>
+                    {{ teacher_content.field_last_name }} <span>*</span>
                 </label>
                 {{ form.last_name }}
                 {{ form.last_name.errors }}
             </div>
 
-            <!-- Email -->
             <div class="form-group">
                 <label for="{{ form.email.id_for_label }}">
-                    Email Address <span>*</span>
+                    {{ teacher_content.field_email }} <span>*</span>
                 </label>
                 {{ form.email }}
                 {{ form.email.errors }}
             </div>
 
-            <!-- Phone -->
             <div class="form-group">
                 <label for="{{ form.phone.id_for_label }}">
-                    Phone Number <span>*</span>
+                    {{ teacher_content.field_phone }} <span>*</span>
                 </label>
                 {{ form.phone }}
                 {{ form.phone.errors }}
             </div>
 
-            <!-- Qualification -->
             <div class="form-group">
                 <label for="{{ form.qualification.id_for_label }}">
-                    Qualification <span>*</span>
+                    {{ teacher_content.field_qualification }} <span>*</span>
                 </label>
                 {{ form.qualification }}
                 {{ form.qualification.errors }}
             </div>
 
-            <!-- Joining Date -->
             <div class="form-group">
                 <label for="{{ form.joining_date.id_for_label }}">
-                    Joining Date <span>*</span>
+                    {{ teacher_content.field_joining_date }} <span>*</span>
                 </label>
                 {{ form.joining_date }}
                 {{ form.joining_date.errors }}
@@ -121,15 +120,14 @@
 
         <div class="form-divider"></div>
 
-        <!-- Form Actions -->
         <div class="form-actions">
 
             <a href="{% url 'teacher_list' %}" class="cancel-btn">
-                Cancel
+                {{ teacher_content.form_cancel_button }}
             </a>
 
             <button type="submit" class="submit-btn">
-                Update Teacher
+                {{ teacher_content.edit_submit_button }}
             </button>
 
         </div>

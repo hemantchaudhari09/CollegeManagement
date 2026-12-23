@@ -2,15 +2,25 @@
 {% extends 'layout/base.html' %}
 {% load static %}
 
-{% block title %}Add Enrollment | CollegeHub{% endblock %}
+{% block title %}{{ enrollment_content.add_browser_title }}{% endblock %}
 
 {% block breadcrumb %}
 <div class="breadcrumb">
-    <a href="{% url 'dashboard' %}">Dashboard</a>
+
+    <a href="{% url 'dashboard' %}">
+        {{ enrollment_content.add_breadcrumb_dashboard }}
+    </a>
+
     <span>/</span>
-    <a href="{% url 'enrollment_list' %}">Enrollments</a>
+
+    <a href="{% url 'enrollment_list' %}">
+        {{ enrollment_content.add_breadcrumb_module }}
+    </a>
+
     <span>/</span>
-    <strong>Add Enrollment</strong>
+
+    <strong>{{ enrollment_content.add_breadcrumb_current }}</strong>
+
 </div>
 {% endblock %}
 
@@ -19,15 +29,18 @@
 <section class="form-section">
 
     <div class="form-heading">
+
         <div class="form-heading-icon">
             {% if current_menu and current_menu.icon %}
                 <i data-lucide="{{ current_menu.icon }}"></i>
             {% endif %}
         </div>
+
         <div>
-            <h2>Enrollment Information</h2>
-            <p>Enter the details below to enroll a student in a course.</p>
+            <h2>{{ enrollment_content.add_form_heading }}</h2>
+            <p>{{ enrollment_content.add_form_description }}</p>
         </div>
+
     </div>
 
     <div class="form-divider"></div>
@@ -56,7 +69,7 @@
             <!-- Student -->
             <div class="form-group">
                 <label for="{{ form.student.id_for_label }}">
-                    Student <span>*</span>
+                    {{ enrollment_content.field_student }} <span>*</span>
                 </label>
                 {{ form.student }}
                 {{ form.student.errors }}
@@ -65,7 +78,7 @@
             <!-- Course -->
             <div class="form-group">
                 <label for="{{ form.course.id_for_label }}">
-                    Course <span>*</span>
+                    {{ enrollment_content.field_course }} <span>*</span>
                 </label>
                 {{ form.course }}
                 {{ form.course.errors }}
@@ -74,15 +87,16 @@
             <!-- Enrollment Date -->
             <div class="form-group">
                 <label for="{{ form.enrollment_date.id_for_label }}">
-                    Enrollment Date <span>*</span>
+                    {{ enrollment_content.field_enrollment_date }} <span>*</span>
                 </label>
                 {{ form.enrollment_date }}
                 {{ form.enrollment_date.errors }}
             </div>
+
             <!-- Academic Year -->
             <div class="form-group">
                 <label for="{{ form.academic_year.id_for_label }}">
-                    Academic Year <span>*</span>
+                    {{ enrollment_content.field_academic_year }} <span>*</span>
                 </label>
                 {{ form.academic_year }}
                 {{ form.academic_year.errors }}
@@ -95,11 +109,11 @@
         <div class="form-actions">
 
             <a href="{% url 'enrollment_list' %}" class="cancel-btn">
-                Cancel
+                {{ enrollment_content.form_cancel_button }}
             </a>
 
             <button type="submit" class="submit-btn">
-                Add Enrollment
+                {{ enrollment_content.add_submit_button }}
             </button>
 
         </div>

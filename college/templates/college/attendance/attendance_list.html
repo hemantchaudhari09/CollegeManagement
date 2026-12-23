@@ -1,7 +1,8 @@
+
 {% extends 'layout/base.html' %}
 {% load static %}
 
-{% block title %}Attendance | CollegeHub{% endblock %}
+{% block title %}{{ attendance_content.list_browser_title }}{% endblock %}
 
 {% block content %}
 
@@ -13,15 +14,16 @@
             <div class="heading-icon">
                 <i data-lucide="calendar-check"></i>
             </div>
+
             <div>
-                <h2>{{ dashboard_content.attendance_page_title|default:"Attendance Information" }}</h2>
-                <p>{{ dashboard_content.attendance_page_description|default:"Manage student attendance and academic records." }}</p>
+                <h2>{{ attendance_content.list_heading }}</h2>
+                <p>{{ attendance_content.list_description }}</p>
             </div>
         </div>
 
         <a href="{% url 'add_attendance' %}" class="add-btn">
             <i data-lucide="plus-circle"></i>
-            {{ dashboard_content.attendance_add_button|default:"Mark Attendance" }}
+            {{ attendance_content.list_add_button }}
         </a>
     </div>
 
@@ -46,23 +48,24 @@
                 <input
                     type="search"
                     name="search"
-                    placeholder="Search student, subject or status..."
+                    placeholder="{{ attendance_content.list_search_placeholder }}"
                     value="{{ search_query }}"
                 >
 
                 {% if search_query %}
                     <a href="{% url 'attendance_list' %}" class="search-box-btn clear-search">
-                        Clear
+                        {{ attendance_content.list_clear_button }}
                     </a>
                 {% else %}
                     <button type="submit" class="search-box-btn search-btn">
-                        Search
+                        {{ attendance_content.list_search_button }}
                     </button>
                 {% endif %}
             </div>
 
             <span class="record-count">
-                Total Records: {{ attendances.count }}
+                {{ attendance_content.list_record_count_label }}
+                {{ attendances.count }}
             </span>
 
         </form>
@@ -75,12 +78,12 @@
 
             <thead>
                 <tr>
-                    <th>Sr. No</th>
-                    <th>Student Name</th>
-                    <th>Subject</th>
-                    <th>Attendance Date</th>
-                    <th>Status</th>
-                    <th>Actions</th>
+                    <th>{{ attendance_content.list_column_serial }}</th>
+                    <th>{{ attendance_content.list_column_student }}</th>
+                    <th>{{ attendance_content.list_column_course }}</th>
+                    <th>{{ attendance_content.list_column_date }}</th>
+                    <th>{{ attendance_content.list_column_status }}</th>
+                    <th>{{ attendance_content.list_column_actions }}</th>
                 </tr>
             </thead>
 
@@ -115,11 +118,17 @@
 
                     <td>
                         {% if attendance.status == 'Present' %}
-                            <span class="status-badge active">Present</span>
+                            <span class="status-badge active">
+                                {{ attendance_content.list_status_present }}
+                            </span>
                         {% elif attendance.status == 'Absent' %}
-                            <span class="status-badge inactive">Absent</span>
+                            <span class="status-badge inactive">
+                                {{ attendance_content.list_status_absent }}
+                            </span>
                         {% elif attendance.status == 'Late' %}
-                            <span class="status-badge pending">Late</span>
+                            <span class="status-badge pending">
+                                {{ attendance_content.list_status_late }}
+                            </span>
                         {% endif %}
                     </td>
 
@@ -129,7 +138,7 @@
                             <a
                                 href="{% url 'edit_attendance' attendance.id %}"
                                 class="edit-btn"
-                                title="Edit Attendance"
+                                title="{{ attendance_content.list_action_edit }}"
                             >
                                 <i data-lucide="pencil"></i>
                             </a>
@@ -137,7 +146,7 @@
                             <a
                                 href="{% url 'delete_attendance' attendance.id %}"
                                 class="delete-btn"
-                                title="Delete Attendance"
+                                title="{{ attendance_content.list_action_delete }}"
                             >
                                 <i data-lucide="trash-2"></i>
                             </a>
@@ -163,11 +172,11 @@
                             </div>
 
                             <h3>
-                                {{ dashboard_content.attendance_empty_title|default:"No Attendance Found" }}
+                                {{ attendance_content.list_empty_heading }}
                             </h3>
 
                             <p>
-                                {{ dashboard_content.attendance_empty_message|default:"No attendance records match your search." }}
+                                {{ attendance_content.list_empty_description }}
                             </p>
 
                         </div>
@@ -188,4 +197,3 @@
 </section>
 
 {% endblock %}
-```

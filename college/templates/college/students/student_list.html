@@ -1,24 +1,31 @@
 
 {% extends 'layout/base.html' %}
 {% load static %}
-{% block title %}Students | CollegeHub{% endblock %}
+
+{% block title %}{{ student_content.list_browser_title }}{% endblock %}
+
 {% block content %}
 
-<!-- Student Content -->
 <section class="department-section">
+
     <!-- Section Heading -->
     <div class="department-heading">
         <div>
-            <div class="heading-icon"><i data-lucide="graduation-cap"></i></div>
+            <div class="heading-icon">
+                <i data-lucide="graduation-cap"></i>
+            </div>
             <div>
-                <h2>Student Information</h2>
-                <p>Manage your college students and their academic details.</p>
+                <h2>{{ student_content.list_heading }}</h2>
+                <p>{{ student_content.list_description }}</p>
             </div>
         </div>
-        <a href="{% url 'add_student' %}" class="add-btn"><i data-lucide="plus-circle"></i>
-            Add Student
+
+        <a href="{% url 'add_student' %}" class="add-btn">
+            <i data-lucide="plus-circle"></i>
+            {{ student_content.list_add_button }}
         </a>
     </div>
+
     <!-- Messages -->
     {% if messages %}
         {% for message in messages %}
@@ -31,43 +38,60 @@
     <!-- Search and Count -->
     <div class="department-toolbar">
         <form method="GET" action="{% url 'student_list' %}" class="search-form">
+
             <div class="search-box">
                 <i data-lucide="search"></i>
-                <input type="search" name="search" placeholder="Search student name, email, department..." value="{{ search_query }}">
+
+                <input
+                    type="search"
+                    name="search"
+                    placeholder="{{ student_content.list_search_placeholder }}"
+                    value="{{ search_query }}"
+                >
+
                 {% if search_query %}
                     <a href="{% url 'student_list' %}" class="clear-search">
-                        Clear  
+                        {{ student_content.list_clear_button }}
                     </a>
                 {% else %}
                     <button type="submit" class="search-box-btn search-btn">
-                        Search
+                        {{ student_content.list_search_button }}
                     </button>
                 {% endif %}
             </div>
+
             <span class="record-count">
-                Total Records: {{ students.count }}
+                {{ student_content.list_record_count_label }}
+                {{ students.count }}
             </span>
+
         </form>
     </div>
+
     <!-- Student Table -->
     <div class="department-table-wrapper">
         <table class="department-table">
+
             <thead>
                 <tr>
-                    <th>Sr. No</th>
-                    <th>Student Name</th>
-                    <th>Department</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Gender</th>
-                    <th>Admission Date</th>
-                    <th>Actions</th>
+                    <th>{{ student_content.list_column_serial }}</th>
+                    <th>{{ student_content.list_column_name }}</th>
+                    <th>{{ student_content.list_column_department }}</th>
+                    <th>{{ student_content.list_column_email }}</th>
+                    <th>{{ student_content.list_column_phone }}</th>
+                    <th>{{ student_content.list_column_gender }}</th>
+                    <th>{{ student_content.list_column_admission_date }}</th>
+                    <th>{{ student_content.list_column_actions }}</th>
                 </tr>
             </thead>
+
             <tbody id="studentTableBody">
+
                 {% for student in students %}
+
                 <tr>
                     <td>{{ forloop.counter }}</td>
+
                     <td>
                         <div class="department-name">
                             <strong>
@@ -75,50 +99,79 @@
                             </strong>
                         </div>
                     </td>
+
                     <td>
                         <span class="department-code">
-                            {{ student.department.department_code }} ( {{ student.department.department_name }} )
+                            {{ student.department.department_code }}
+                            ({{ student.department.department_name }})
                         </span>
                     </td>
+
                     <td>{{ student.email }}</td>
                     <td>{{ student.phone }}</td>
                     <td>{{ student.gender }}</td>
                     <td>{{ student.admission_date|date:"d M Y" }}</td>
+
                     <td>
                         <div class="action-buttons">
-                            <a href="{% url 'edit_student' student.pk %}" class="edit-btn"><i data-lucide="pencil"></i></a>
-                            <a href=" {% url 'detail_student' student.id %}"  class="edit-btn">
+
+                            <a href="{% url 'edit_student' student.pk %}"
+                               class="edit-btn">
+                                <i data-lucide="pencil"></i>
+                            </a>
+
+                            <a href="{% url 'detail_student' student.pk %}"
+                               class="edit-btn">
                                 <i data-lucide="eye"></i>
                             </a>
-                            <form method="POST" action="{% url 'delete_student' student.id %}"
-                                onsubmit="return confirm('Are you sure you want to delete this student?');"
-                                style="display: inline;">
+
+                            <form method="POST"
+                                  action="{% url 'delete_student' student.pk %}"
+                                  onsubmit="return confirm('{{ student_content.list_delete_confirmation|escapejs }}');"
+                                  style="display: inline;">
+
                                 {% csrf_token %}
-                                <button type="submit" class="delete-btn"><i data-lucide="trash-2"></i></button>
+
+                                <button type="submit" class="delete-btn">
+                                    <i data-lucide="trash-2"></i>
+                                </button>
+
                             </form>
+
                         </div>
                     </td>
                 </tr>
 
                 {% empty %}
+
                 <tr>
                     <td colspan="8">
+
                         <div class="empty-state">
+
                             <div class="empty-icon">
                                 {% if current_menu and current_menu.icon %}
                                     <i data-lucide="{{ current_menu.icon }}"></i>
                                 {% endif %}
                             </div>
-                            <h3>No Students Found</h3>
-                            <p>You haven't added any students yet.</p>
+
+                            <h3>{{ student_content.list_empty_heading }}</h3>
+
+                            <p>{{ student_content.list_empty_description }}</p>
+
                         </div>
+
                     </td>
                 </tr>
+
                 {% endfor %}
+
             </tbody>
         </table>
     </div>
+
     {% include 'includes/pagination.html' %}
+
 </section>
 
 {% endblock %}

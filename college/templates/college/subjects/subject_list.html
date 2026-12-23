@@ -1,11 +1,14 @@
 
 {% extends 'layout/base.html' %}
 {% load static %}
-{% block title %}Subjects | CollegeHub{% endblock %}
+
+{% block title %}{{ subject_content.list_browser_title }}{% endblock %}
+
 {% block content %}
 
 <!-- Subjects Content -->
 <section class="department-section">
+
     <!-- Section Heading -->
     <div class="department-heading">
         <div>
@@ -15,14 +18,17 @@
                 {% endif %}
             </div>
             <div>
-                <h2>Subject Information</h2>
-                <p>Manage your college students and their academic details.</p>
+                <h2>{{ subject_content.list_heading }}</h2>
+                <p>{{ subject_content.list_description }}</p>
             </div>
         </div>
+
         <a href="{% url 'add_subject' %}" class="add-btn">
-            <i data-lucide="plus-circle"></i> Add Subject
+            <i data-lucide="plus-circle"></i>
+            {{ subject_content.list_add_button }}
         </a>
     </div>
+
     <!-- Messages -->
     {% if messages %}
         {% for message in messages %}
@@ -37,40 +43,53 @@
         <form method="GET" action="{% url 'subject_list' %}" class="search-form">
             <div class="search-box">
                 <i data-lucide="search"></i>
-                <input type="search" name="search" placeholder="Search Subject name, email, department..." value="{{ search_query }}">
+
+                <input
+                    type="search"
+                    name="search"
+                    placeholder="{{ subject_content.list_search_placeholder }}"
+                    value="{{ search_query }}"
+                >
+
                 {% if search_query %}
                     <a href="{% url 'subject_list' %}" class="clear-search">
-                        Clear  
+                        {{ subject_content.list_clear_button }}
                     </a>
                 {% else %}
                     <button type="submit" class="search-box-btn search-btn">
-                        Search
+                        {{ subject_content.list_search_button }}
                     </button>
                 {% endif %}
             </div>
+
             <span class="record-count">
-                Total Records: {{ subjects.count }}
+                {{ subject_content.list_record_count_label }} {{ subjects.count }}
             </span>
         </form>
     </div>
+
     <!-- Subject Table -->
     <div class="department-table-wrapper">
         <table class="department-table">
+
             <thead>
                 <tr>
-                    <th>Sr. No</th>
-                    <th>Course Name</th>
-                    <th>Teacher Name</th>
-                    <th>Subject Name</th>
-                    <th>Subject Code</th>
-                    <th>Credits</th>
-                    <th>Actions</th>
+                    <th>{{ subject_content.list_column_serial }}</th>
+                    <th>{{ subject_content.list_column_course }}</th>
+                    <th>{{ subject_content.list_column_teacher }}</th>
+                    <th>{{ subject_content.list_column_name }}</th>
+                    <th>{{ subject_content.list_column_code }}</th>
+                    <th>{{ subject_content.list_column_credits }}</th>
+                    <th>{{ subject_content.list_column_actions }}</th>
                 </tr>
             </thead>
+
             <tbody id="subjectTableBody">
+
                 {% for subject in subjects %}
                 <tr>
                     <td>{{ forloop.counter }}</td>
+
                     <td>
                         <div class="department-name">
                             <strong>
@@ -78,46 +97,66 @@
                             </strong>
                         </div>
                     </td>
+
                     <td>
                         <span class="department-code">
                             {{ subject.teacher.first_name }} ( {{ subject.teacher.last_name }} )
                         </span>
                     </td>
+
                     <td>{{ subject.subject_name }}</td>
                     <td>{{ subject.subject_code }}</td>
                     <td>{{ subject.credits }}</td>
+
                     <td>
                         <div class="action-buttons">
-                            <a href="{% url 'edit_subject' subject.id %}" class="edit-btn"><i data-lucide="pencil"></i></a>
-                            <form method="POST" action="{% url 'delete_subject' subject.id %}"
-                                onsubmit="return confirm('Are you sure you want to delete this subject?');"
-                                style="display: inline;">
+
+                            <a href="{% url 'edit_subject' subject.id %}" class="edit-btn">
+                                <i data-lucide="pencil"></i>
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{% url 'delete_subject' subject.id %}"
+                                onsubmit="return confirm('{{ subject_content.list_delete_confirmation|escapejs }}');"
+                                style="display: inline;"
+                            >
                                 {% csrf_token %}
-                                <button type="submit" class="delete-btn"><i data-lucide="trash-2"></i></button>
+
+                                <button type="submit" class="delete-btn">
+                                    <i data-lucide="trash-2"></i>
+                                </button>
                             </form>
+
                         </div>
                     </td>
                 </tr>
 
                 {% empty %}
                 <tr>
-                    <td colspan="8">
+                    <td colspan="7">
                         <div class="empty-state">
+
                             <div class="empty-icon">
                                 {% if current_menu and current_menu.icon %}
                                     <i data-lucide="{{ current_menu.icon }}"></i>
                                 {% endif %}
                             </div>
-                            <h3>No Subjects Found</h3>
-                            <p>You haven't added any Subjects yet.</p>
+
+                            <h3>{{ subject_content.list_empty_heading }}</h3>
+                            <p>{{ subject_content.list_empty_description }}</p>
+
                         </div>
                     </td>
                 </tr>
                 {% endfor %}
+
             </tbody>
         </table>
     </div>
+
     {% include 'includes/pagination.html' %}
+
 </section>
 
 {% endblock %}

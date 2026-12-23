@@ -1,27 +1,46 @@
+
 {% extends 'layout/base.html' %}
+
 {% block title %}
-{{ dashboard_content.attendance_form_title|default:"Add Attendance" }} | CollegeHub
+    {{ attendance_content.add_browser_title }}
 {% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcrumb">
+    <a href="{% url 'dashboard' %}">
+        {{ attendance_content.add_breadcrumb_dashboard }}
+    </a>
+    <span>/</span>
+    <a href="{% url 'attendance_list' %}">
+        {{ attendance_content.add_breadcrumb_module }}
+    </a>
+    <span>/</span>
+    <strong>{{ attendance_content.add_breadcrumb_current }}</strong>
+</div>
+{% endblock %}
+
 {% block content %}
+
 <section class="form-section">
+
     <div class="form-heading">
         <div class="form-heading-icon">
             {% if current_menu and current_menu.icon %}
                 <i data-lucide="{{ current_menu.icon }}"></i>
             {% endif %}
         </div>
+
         <div>
-            <h2>
-                {{ dashboard_content.attendance_form_title|default:"Mark Attendance" }}
-            </h2>
-            <p>
-                {{ dashboard_content.attendance_form_description|default:"Record individual student attendance." }}
-            </p>
+            <h2>{{ attendance_content.add_form_heading }}</h2>
+            <p>{{ attendance_content.add_form_description }}</p>
         </div>
     </div>
+
     <div class="form-divider"></div>
+
     <form method="POST">
         {% csrf_token %}
+
         <!-- Messages -->
         {% if messages %}
             {% for message in messages %}
@@ -37,54 +56,63 @@
                 {{ form.non_field_errors }}
             </div>
         {% endif %}
+
         <div class="form-grid">
+
             <!-- Student -->
             <div class="form-group">
                 <label for="{{ form.student.id_for_label }}">
-                    {{ dashboard_content.attendance_student_label|default:"Select Student" }}
-                    <span>*</span>
+                    {{ attendance_content.field_student }} <span>*</span>
                 </label>
                 {{ form.student }}
                 {{ form.student.errors }}
             </div>
+
             <!-- Subject -->
             <div class="form-group">
                 <label for="{{ form.subject.id_for_label }}">
-                    {{ dashboard_content.attendance_subject_label|default:"Select Subject" }}
-                    <span>*</span>
+                    {{ attendance_content.field_subject }} <span>*</span>
                 </label>
                 {{ form.subject }}
                 {{ form.subject.errors }}
             </div>
+
             <!-- Attendance Date -->
             <div class="form-group">
                 <label for="{{ form.attendance_date.id_for_label }}">
-                    {{ dashboard_content.attendance_date_label|default:"Attendance Date" }}
-                    <span>*</span>
+                    {{ attendance_content.field_date }} <span>*</span>
                 </label>
                 {{ form.attendance_date }}
                 {{ form.attendance_date.errors }}
             </div>
+
             <!-- Status -->
             <div class="form-group">
                 <label for="{{ form.status.id_for_label }}">
-                    {{ dashboard_content.attendance_status_label|default:"Attendance Status" }}
-                    <span>*</span>
+                    {{ attendance_content.field_status }} <span>*</span>
                 </label>
                 {{ form.status }}
                 {{ form.status.errors }}
             </div>
+
         </div>
+
         <div class="form-divider"></div>
+
         <div class="form-actions">
+
             <a href="{% url 'attendance_list' %}" class="cancel-btn">
-                {{ dashboard_content.attendance_cancel_button|default:"Cancel" }}
+                {{ attendance_content.form_cancel_button }}
             </a>
+
             <button type="submit" class="submit-btn">
-                {{ dashboard_content.attendance_save_button|default:"Save Attendance" }}
+                {{ attendance_content.add_submit_button }}
             </button>
+
         </div>
+
     </form>
+
 </section>
 
 {% endblock %}

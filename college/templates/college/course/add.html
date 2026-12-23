@@ -2,30 +2,40 @@
 {% extends 'layout/base.html' %}
 {% load static %}
 
-{% block title %}Add Student | CollegeHub{% endblock %}
+{% block title %}
+    {{ course_content.add_browser_title }}
+{% endblock %}
 
 {% block breadcrumb %}
 <div class="breadcrumb">
-    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'dashboard' %}">
+        {{ course_content.add_breadcrumb_dashboard }}
+    </a>
     <span>/</span>
-    <a href="{% url 'course_list' %}">Courses</a>
+    <a href="{% url 'course_list' %}">
+        {{ course_content.add_breadcrumb_module }}
+    </a>
     <span>/</span>
-    <strong>Add Course</strong>
+    <strong>
+        {{ course_content.add_breadcrumb_current }}
+    </strong>
 </div>
 {% endblock %}
 
 {% block content %}
 
 <section class="form-section">
+
     <div class="form-heading">
         <div class="form-heading-icon">
             {% if current_menu and current_menu.icon %}
                 <i data-lucide="{{ current_menu.icon }}"></i>
             {% endif %}
         </div>
+
         <div>
-            <h2>Student Information</h2>
-            <p>Enter the details below to register a new student.</p>
+            <h2>{{ course_content.add_form_heading }}</h2>
+            <p>{{ course_content.add_form_description }}</p>
         </div>
     </div>
 
@@ -55,7 +65,7 @@
             <!-- Department -->
             <div class="form-group">
                 <label for="{{ form.department.id_for_label }}">
-                    Department <span>*</span>
+                    {{ course_content.field_department }} <span>*</span>
                 </label>
                 {{ form.department }}
                 {{ form.department.errors }}
@@ -64,7 +74,7 @@
             <!-- Course Name -->
             <div class="form-group">
                 <label for="{{ form.course_name.id_for_label }}">
-                    Course Name <span>*</span>
+                    {{ course_content.field_course_name }} <span>*</span>
                 </label>
                 {{ form.course_name }}
                 {{ form.course_name.errors }}
@@ -73,16 +83,16 @@
             <!-- Course Code -->
             <div class="form-group">
                 <label for="{{ form.course_code.id_for_label }}">
-                    Last Name <span>*</span>
+                    {{ course_content.field_course_code }} <span>*</span>
                 </label>
                 {{ form.course_code }}
                 {{ form.course_code.errors }}
             </div>
 
-            <!-- Duration Years -->
+            <!-- Duration -->
             <div class="form-group">
                 <label for="{{ form.duration_years.id_for_label }}">
-                    Duration Years <span>*</span>
+                    {{ course_content.field_duration }} <span>*</span>
                 </label>
                 {{ form.duration_years }}
                 {{ form.duration_years.errors }}
@@ -91,7 +101,7 @@
             <!-- Fees -->
             <div class="form-group">
                 <label for="{{ form.fees.id_for_label }}">
-                    Fees Number <span>*</span>
+                    {{ course_content.field_fees }} <span>*</span>
                 </label>
                 {{ form.fees }}
                 {{ form.fees.errors }}
@@ -100,22 +110,30 @@
             <!-- Description -->
             <div class="form-group">
                 <label for="{{ form.description.id_for_label }}">
-                    Description <span>*</span>
+                    {{ course_content.field_description }}
                 </label>
                 {{ form.description }}
                 {{ form.description.errors }}
             </div>
+
         </div>
+
         <div class="form-divider"></div>
+
         <div class="form-actions">
+
             <a href="{% url 'course_list' %}" class="cancel-btn">
-                Cancel
+                {{ course_content.form_cancel_button }}
             </a>
+
             <button type="submit" class="submit-btn">
-                Add Student
+                {{ course_content.add_submit_button }}
             </button>
+
         </div>
+
     </form>
+
 </section>
 
 {% endblock %}
