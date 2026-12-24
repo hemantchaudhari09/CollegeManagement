@@ -3,7 +3,6 @@ from .models import *
 
 @admin.register(HeaderContent)
 class HeaderContentAdmin(admin.ModelAdmin):
-
     fieldsets = (
         ("Header Settings", {
             "fields": (

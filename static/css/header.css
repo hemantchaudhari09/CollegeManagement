@@ -168,7 +168,7 @@
 
     .topbar-right {
         align-items: flex-start;
-        flex-direction: column;
+        align-items: center;
     }
 
     .header-profile {

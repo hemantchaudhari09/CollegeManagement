@@ -1,17 +1,38 @@
+
 {% load static %}
 
-<aside class="sidebar">
-    <div class="brand">
-        <div class="brand-icon">C</div>
-        <div>
-            <h2>College<span>Hub</span></h2>
-            <p>Management System</p>
+<!-- Mobile / Tablet Menu Button -->
+<button type="button" class="sidebar-toggle" id="sidebarToggle"
+    aria-label="Open navigation menu" aria-expanded="false">
+    <i data-lucide="menu"></i>
+</button>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <!-- Sidebar Header -->
+    <div class="sidebar-header">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>College<span>Hub</span></h2>
+                <p>Management System</p>
+            </div>
         </div>
+        <!-- Mobile / Tablet Close Button -->
+        <button type="button" class="sidebar-close" id="sidebarClose"
+            aria-label="Close navigation menu">
+            <i data-lucide="x"></i>
+        </button>
     </div>
+
     <div class="menu-label">MAIN MENU</div>
     <nav class="navigation">
         {% for menu in sidebar_menus %}
-        <a href="{% url menu.url_name %}" class="nav-link {% if menu.is_current %}active{% endif %}">
+        <a href="{% url menu.url_name %}"
+           class="nav-link {% if menu.is_current %}active{% endif %}">
             {% if menu.icon %}
                 <i data-lucide="{{ menu.icon }}"></i>
             {% endif %}
